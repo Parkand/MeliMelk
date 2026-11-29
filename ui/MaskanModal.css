@@ -62,9 +62,10 @@ dialog.mm-shell :is(.mm-controls,footer,.mp-foot) button:disabled{opacity:.6;cur
 
 /* Reserve a single action row; only the detail dialog may scroll. */
 dialog.mm-shell [data-mm-source],dialog.mm-shell .mm-notice [hidden],dialog.mm-shell .mm-notice[hidden]{display:none!important}
-dialog.mm-shell .mm-notice-host{box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;direction:rtl;gap:clamp(3px,1vw,12px);min-height:54px;flex-shrink:0}
+dialog.mm-shell .mm-notice-host{box-sizing:border-box;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;direction:rtl;gap:clamp(8px,1.4vw,18px);min-height:54px;flex-shrink:0;padding-inline:clamp(10px,2vw,24px)}
 dialog.mm-shell .mm-notice-host > .mm-notice{box-sizing:border-box;order:-999;display:flex;align-items:center;gap:3px;flex:1 1 0;min-width:0;max-width:38rem;height:36px;margin:0;margin-inline-end:auto;padding-inline:6px;border:1px solid color-mix(in srgb,#c07945 65%,currentColor 15%);border-radius:10px;background:color-mix(in srgb,#c07945 13%,var(--mp-bg,Canvas));color:var(--mp-text,CanvasText);font-size:.85rem}
 .mm-preview{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mm-notice small{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+dialog.mm-shell [data-mm-invalid]{border-color:#c64539!important;box-shadow:0 0 0 2px color-mix(in srgb,#c64539 22%,transparent)!important}
 dialog.mm-shell .mm-notice-host .mm-notice button{flex:none!important;display:grid;place-items:center;min-height:0!important;width:25px!important;height:26px!important;padding:0!important;border-radius:6px;line-height:1}
 .mm-message #mm-message-body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:55dvh;overflow:auto}
 @media(max-width:540px){dialog.mm-shell .mm-notice-host{padding-inline:4px!important;gap:3px!important}dialog.mm-shell .mm-notice-host .mm-notice{padding-inline:2px;gap:1px}dialog.mm-shell .mm-notice-host .mm-notice button{width:21px!important}.mm-notice-host>small{display:none}}

@@ -51,8 +51,8 @@ function attachFooterMessages(dialog){
  const texts=nodes.flatMap(n=>n.matches('.ce-errors')?[...n.children].map(c=>c.textContent):[n.textContent]);const old=items[index];items=[...new Set([...fieldErrors,...texts].map(t=>t.trim()).filter(Boolean))];index=Math.max(0,items.indexOf(old));
  const foot=[...dialog.querySelectorAll('footer,.mp-foot')].filter(n=>own(n)&&n!==fallback&&!n.closest('.mp-body,.modal-scroll,[hidden]')).at(-1)||fallback;
  if(host!==foot){host?.classList.remove('mm-notice-host');host=foot}if(foot===fallback){if(!fallback.parentNode)dialog.append(fallback)}else fallback.remove();host.classList.add('mm-notice-host');if(bar.parentNode!==host)host.prepend(bar);paint();observer.observe(dialog,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','open']})}
- function invalid(e){if(!own(e.target))return;e.preventDefault();const label=e.target.labels?.[0]?.textContent.trim().slice(0,80);fieldErrors.push((label?label+' — ':'')+e.target.validationMessage);sync()}
- function clear(e){if(own(e.target)&&fieldErrors.length){fieldErrors=[];sync()}}
+ function invalid(e){if(!own(e.target))return;e.preventDefault();const target=e.target;target.setAttribute('aria-invalid','true');target.setAttribute('data-mm-invalid','');const label=target.labels?.[0]?.textContent.trim().slice(0,80);fieldErrors=[...fieldErrors.filter(x=>x.target!==target),{target,text:(label?label+' — ':'')+target.validationMessage}];sync()}
+ function clear(e){if(!own(e.target))return;const target=e.target;if(target.matches(':valid')){target.removeAttribute('aria-invalid');target.removeAttribute('data-mm-invalid');fieldErrors=fieldErrors.filter(x=>x.target!==target);sync()}}
  const observer=new MutationObserver(sync);dialog.addEventListener('invalid',invalid,true);dialog.addEventListener('input',clear,true);sync();return ()=>{observer.disconnect();dialog.removeEventListener('invalid',invalid,true);dialog.removeEventListener('input',clear,true);sources.forEach(n=>n.removeAttribute('data-mm-source'));bar.remove();fallback.remove();host?.classList.remove('mm-notice-host')}
 }
 
