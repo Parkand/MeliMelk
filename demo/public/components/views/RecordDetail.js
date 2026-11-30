@@ -66,7 +66,7 @@ function Yb({
           l.user.role === "office_manager" &&
           e.creator_id === l.user.id &&
           l.targets.includes(e.assignee))) &&
-      t!=='payments' && (t!=='contracts'||(l.user.role==='admin'&&!Object.values(ne).some(meta=>meta.fields.some(f=>f.target==='contracts'&&l.data[meta.key]?.some(row=>row[f.key]===e.id)))) ) &&
+      (!['payments','contracts'].includes(t)||(l.user.role==='admin'&&!Object.values(ne).some(meta=>meta.fields.some(f=>f.target===t&&l.data[meta.key]?.some(row=>row[f.key]===e.id)))) ) &&
       !(
         (t === "deals" && e.stage === "won") ||
         (t === "listings" && e.status === "closed")
@@ -137,6 +137,13 @@ function Yb({
             " \u062B\u0628\u062A \u0646\u0634\u062F\u0647 \u0627\u0633\u062A.",
           ),
     );
+  if(t==='payments'){
+    const el=O.default.createElement,title=Ee(t,e,r),fact=(name,value)=>el('div',{key:name},el('dt',null,name),el('dd',null,value));
+    const row=key=>{const field=u.fields.find(z=>z.key===key);return fact(field.label,Xe(field,e[key],r)+(field.type==='money'&&e[key]!=null?' تومان':''))};
+    const card=(name,...rows)=>el('section',null,el('h3',null,name),el('dl',null,...rows));
+    return el(MaskanModal,{frame,title,expand:true,size:'wide',extra:{className:'task-detail'},heading:el('div',{className:'pc-card-heading task-heading'},el('span',{className:'pc-card-avatar','aria-hidden':true},el(j,{name:'payments',size:24})),el('small',null,'دریافت‌ها'),el('h2',{title},title))},
+      el('div',{className:'modal-scroll task-content'},el('div',{className:'task-pair'},card('مشخصات رسید',row('receipt'),row('contract_id'),fact('مسئول',l.team.find(p=>p.id===e.assignee)?.name||'—')),card('اطلاعات وصول',row('amount'),row('paid_on'))),el('section',null,el('h3',null,'یادداشت'),el('p',{style:{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}},String(e.note??'').trim()||'یادداشتی ثبت نشده است.')), !c&&el('p',{className:'notice'},'این دریافت سابقهٔ وابسته دارد و قابل ویرایش یا حذف نیست.'),history),el('footer',{className:'mp-foot mm-detail-foot'},detail()));
+  }
   if(t==='contracts'){
     const el=O.default.createElement,title=Ee(t,e,r),fact=(name,value)=>el('div',{key:name},el('dt',null,name),el('dd',null,value));
     const row=key=>{const field=u.fields.find(z=>z.key===key);return fact(field.label,Xe(field,e[key],r)+(field.type==='money'&&e[key]!=null?' تومان':''))};
