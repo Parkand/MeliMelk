@@ -137,6 +137,18 @@ function Yb({
             " \u062B\u0628\u062A \u0646\u0634\u062F\u0647 \u0627\u0633\u062A.",
           ),
     );
+  if(t==='listings') {
+    const el=O.default.createElement, title=Ee(t,e,r);
+    const fact=key=>{const field=u.fields.find(item=>item.key===key); if(!field)return null;
+      const value=Xe(field,e[key],r);
+      return el('div',{key},el('dt',null,field.label),el('dd',null,value,field.type==='money'&&e[key]!=null&&e[key]!==''?' تومان':''));};
+    const card=(label,keys)=>el('section',null,el('h3',null,label),el('dl',null,keys.map(fact)));
+    const action=(label,type)=>el('button',{type:'button',onClick:()=>i(type,{listing_id:e.id})},label);
+    return el(MaskanModal,{frame,title,expand:true,size:'wide',extra:{className:'task-detail'},heading:el('div',{className:'pc-card-heading task-heading'},el('span',{className:'pc-card-avatar','aria-hidden':true},el(j,{name:'listings',size:24})),el('small',null,'فایل‌های عرضه'),el('h2',{title},title))},
+      el('div',{className:'modal-scroll task-content'},el('div',{className:'task-pair'},card('مشخصات عرضه',['property_id','kind','status']),card('قیمت و تأیید موجودی',[...(e.kind==='rent'?['deposit','rent']:['price']),'verified'])),
+        el('section',null,el('h3',null,'توضیحات و شرایط بازدید'),el('p',{style:{whiteSpace:'pre-wrap'}},String(e.visit_terms??'').trim()||'شرایط بازدید برای این فایل ثبت نشده است.')),history),
+      el('footer',{className:'mp-foot mm-detail-foot'},detail(e.status==='active'&&el(O.default.Fragment,null,action('تنظیم بازدید','visits'),action('شروع مذاکره','deals')))));
+  }
   const facts=t==='properties'?O.default.createElement(Pd6Body,{key:e.id,row:e,model:u,data:r,team:l.team,photo:renderPhoto,history}):
     O.default.createElement(
       "div",
