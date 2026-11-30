@@ -71,10 +71,10 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
       Object.entries(dict).map(([k, s]) =>
         h("option", { value: k, key: k }, s),
       ),
-    select = (value, fn, dict, accessibleName) =>
+    select = (value, fn, dict, accessibleName, validation={}) =>
       h(
         "select",
-        { value: value || "", "aria-label":accessibleName, onChange: (e) => fn(e.target.value) },
+        { ...validation, value: value || "", "aria-label":accessibleName, onChange: (e) => fn(e.target.value) },
         opts(dict),
       ),
     button = (s, fn) => h("button", { type: "button", onClick: fn }, s),
@@ -157,19 +157,22 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
   }
   const normalizeSearch=value=>String(value??"").normalize("NFKC").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,digit=>"۰۱۲۳۴۵۶۷۸۹".indexOf(digit)).replace(/[\s\u200c-]/g,"").toLowerCase();
   const matches=searchRow===null?[]:ws.data.contacts.filter(person=>person.id!==row?.id&&[person.name,person.phone].some(value=>normalizeSearch(value).includes(normalizeSearch(searchText))));
+  const issues = [];
+  const issue=(key,tab,text)=>issues.push({key,tab,text});
+  if(!v.name?.trim()) issue('name',0,'نام نمایشی را وارد کنید.');
+  const phone=String(v.phone||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[\s()\-]/g,'').replace(/^(?:\+98|0098)/,'0');
+  if(!/^09\d{9}$/.test(phone)) issue('phone',0,phone?'موبایل اصلی باید با ۰۹ شروع شود و ۱۱ رقم باشد.':'موبایل اصلی را وارد کنید.');
+  v.methods.forEach((m,i)=>{if(m.label?.trim()&&!m.value?.trim())issue('method-'+i,2,`راه ارتباطی ${(i+1).toLocaleString('fa')}: مقدار را وارد کنید.`)});
+  v.links.forEach((l,i)=>{const title=(l.draft??relText(l.kind))?.trim(),row=(i+1).toLocaleString('fa');if(title&&!l.id)issue('person-'+i,3,`رابطهٔ ${row}: پروندهٔ مرتبط را انتخاب کنید.`);if(l.id&&!title)issue('kind-'+i,3,`رابطهٔ ${row}: عنوان ارتباط را وارد کنید.`)});
+  const invalidProps=key=>attempt&&issues.some(x=>x.key===key)?{'aria-invalid':true,'aria-describedby':errorId+'-'+key}:{};
   async function save(e) {
     e.preventDefault();
     if (busy) return;
     const another=e.nativeEvent?.submitter?.value==="new";
     tried(true);
-    if (!v.name?.trim() || !v.phone?.trim()) {
-      T(0);
-      await maskanFeedback(E,"نام و شماره تماس را کامل کنید.","validation");
-      return;
-    }
+    E('');
+    if(issues.length){T(issues[0].tab);return}
     const links=v.links.filter(link=>link.id||(link.draft??relText(link.kind))?.trim());
-    if (links.some(link=>!link.id)) { T(3); await maskanFeedback(E,'پروندهٔ مرتبط را انتخاب کنید.','validation'); return; }
-    if (links.some(l => !(l.draft ?? relText(l.kind))?.trim())) { T(3); await maskanFeedback(E,'عنوان ارتباط را کامل کنید.','validation'); return; }
     B(true);
     E("");
     try {
@@ -179,7 +182,6 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
           : roles.find((s) => s !== "referrer") || null;
       const { incoming, ...body } = v;
       const contactRows=v.methods.filter(item=>item.value?.trim()||item.label?.trim());
-      if(contactRows.some(item=>!item.value?.trim())){T(2);E("مقدار راه ارتباطی را وارد کنید.");return}
       const standard=item=>["mobile","land","email"].includes(item.kind);
       body.methods=contactRows.filter(standard);
       body.socialMethods=contactRows.filter(item=>!standard(item));
@@ -240,11 +242,7 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
         ),
       );
     };
-  const messages = [...new Set([
-    attempt && !v.name?.trim() && "نام نمایشی را وارد کنید.",
-    attempt && !v.phone?.trim() && "موبایل اصلی را وارد کنید.",
-    attempt && v.links.some(l => !(l.draft ?? relText(l.kind))?.trim()) && "نوع رابطه را در تب آشنایی و روابط مشخص کنید.", err
-  ].filter(Boolean))];
+  const messages = [...(attempt?issues:[]),...(err?[{key:'general',text:err}]:[])];
 
   return h(
     mmDialog,
@@ -298,8 +296,7 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
           ...(tab === 5 ? [personSummary(h,v,ws)] : tab === 0
             ? [
                 ...[["name", "نام نمایشی", "نام نمایشی را وارد کنید."], ["phone", "موبایل اصلی", "موبایل اصلی را وارد کنید."]].map(([key, caption, message]) => {
-                  const bad = attempt && !v[key]?.trim();
-                  return h("label", {key}, caption + " *", h("input", {type:key === "phone" ? "tel" : "text", dir:key === "phone" ? "ltr" : "rtl", value:v[key] || "", maxLength:240, "aria-required":true,"aria-invalid":bad,"aria-describedby":bad ? errorId : undefined,onChange:e=>put(key,e.target.value)}));
+                  return h("label", {key}, caption + " *", h("input", {type:key === "phone" ? "tel" : "text", dir:key === "phone" ? "ltr" : "rtl", value:v[key] || "", maxLength:240, "aria-required":true,...invalidProps(key),onChange:e=>put(key,e.target.value)}));
                 }),
                 h("div",{className:"ce-wide ce-roles"},h("strong",null,"نقش‌ها"),...Object.entries(pcRoles).map(([key,name])=>h("button",{type:"button",key,"data-role":key,"aria-pressed":roles.includes(key),onClick:()=>pr("roles",roles.includes(key)?roles.filter(role=>role!==key):[...roles,key])},h(j,{name:({owner:"properties",customer:"contacts",partner:"team",referrer:"tasks"})[key]}),name))),
 
@@ -350,7 +347,7 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
                         const marks={mobile:"☎",land:"☏",email:"✉",telegram:"➤",whatsapp:"✆",instagram:"◎",rubika:"◈",bale:"ب",eitaa:"ا",linkedin:"in",soroush:"س",igap:"iG",signal:"◌",x:"𝕏",facebook:"f",youtube:"▶",website:"🌐",other:"⋯"};
                         const choices=Object.fromEntries(Object.entries(pcMethods).map(([key,name])=>[key,marks[key]+"  "+name]));
                         return h("div",{key:index,className:"cr-row ce-method-row"},select(item.kind,value=>change("kind",value),choices,"نوع راه ارتباطی"),
-                          h("input",{"aria-label":"مقدار راه ارتباطی",dir:"ltr",value:item.value||"",maxLength:240,placeholder:({mobile:"09…",land:"021…",email:"name@example.com",website:"https://…",whatsapp:"+98…"})[item.kind]||"@username / link",onChange:event=>change("value",event.target.value)}),
+                          h("input",{...invalidProps('method-'+index),"aria-label":"مقدار راه ارتباطی",dir:"ltr",value:item.value||"",maxLength:240,placeholder:({mobile:"09…",land:"021…",email:"name@example.com",website:"https://…",whatsapp:"+98…"})[item.kind]||"@username / link",onChange:event=>change("value",event.target.value)}),
                           h("input",{"aria-label":"برچسب",value:item.label||"",maxLength:60,placeholder:"اختیاری",onChange:event=>change("label",event.target.value)}),
                           h("div",{className:"cr-actions"},h("button",{type:"button",className:"cr-minus",title:"حذف ردیف","aria-label":"حذف ردیف",disabled:!v.methods.length,onClick:()=>put("methods",rows.filter((_,pos)=>pos!==index))},"−"),h("button",{type:"button",className:"cr-plus",title:"افزودن ردیف","aria-label":"افزودن ردیف",onClick:()=>put("methods",[...rows.slice(0,index+1),{kind:"mobile",value:""},...rows.slice(index+1)])},"+")));
                       })),
@@ -370,8 +367,8 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
                           const change=(key,value)=>put("links",rows.map((item,pos)=>pos===index?{...item,[key]:value}:item));
                           const action=(caption,symbol,style,run,disabled=false)=>h("button",{type:"button",className:style,title:caption,"aria-label":caption,disabled,onClick:run},symbol);
                           return h("div",{className:"cr-row",key:index},
-                            h("div",{className:"cr-person"},select(link.id,value=>change("id",value),{"":"انتخاب شخص",...names},"پروندهٔ مرتبط"),action("جست‌وجوی مشتری",h("svg",{width:17,height:17,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,"aria-hidden":true},h("circle",{cx:10,cy:10,r:6}),h("path",{d:"m15 15 6 6"})),"cr-find",()=>{setSearchText("");setSearchRow(index)})),
-                            h("div",{className:"cr-kind"},h("input",{"aria-label":"نوع رابطه",maxLength:48,value:link.draft??relText(link.kind),placeholder:"انتخاب یا نوشتن رابطه",onClick:()=>setSuggestionRow(index),onFocus:()=>setSuggestionRow(index),onBlur:event=>{if(!event.currentTarget.parentNode.contains(event.relatedTarget))setSuggestionRow(null)},onChange:event=>change("draft",event.target.value),onKeyDown:event=>{if(event.key==="Escape"&&suggestionRow===index){event.stopPropagation();setSuggestionRow(null)}}}),
+                            h("div",{className:"cr-person"},select(link.id,value=>change("id",value),{"":"انتخاب شخص",...names},"پروندهٔ مرتبط",invalidProps('person-'+index)),action("جست‌وجوی مشتری",h("svg",{width:17,height:17,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,"aria-hidden":true},h("circle",{cx:10,cy:10,r:6}),h("path",{d:"m15 15 6 6"})),"cr-find",()=>{setSearchText("");setSearchRow(index)})),
+                            h("div",{className:"cr-kind"},h("input",{...invalidProps('kind-'+index),"aria-label":"نوع رابطه",maxLength:48,value:link.draft??relText(link.kind),placeholder:"انتخاب یا نوشتن رابطه",onClick:()=>setSuggestionRow(index),onFocus:()=>setSuggestionRow(index),onBlur:event=>{if(!event.currentTarget.parentNode.contains(event.relatedTarget))setSuggestionRow(null)},onChange:event=>change("draft",event.target.value),onKeyDown:event=>{if(event.key==="Escape"&&suggestionRow===index){event.stopPropagation();setSuggestionRow(null)}}}),
                               suggestionRow===index&&h("div",{className:"cr-options",onBlur:event=>{if(!event.currentTarget.parentNode.contains(event.relatedTarget))setSuggestionRow(null)}},[...new Set([...Object.values(pcKinds),...(ws.data.relationNames||[]),...ws.data.contacts.flatMap(person=>(person.links||[]).filter(item=>item.kind.startsWith("custom:")).map(item=>relText(item.kind)))])].map(name=>h("button",{key:name,type:"button",onMouseDown:event=>event.preventDefault(),onClick:()=>{change("draft",name);setSuggestionRow(null)}},name)))),
                             h("div",{className:"cr-actions"},action("حذف همین رابطه","−","cr-minus",()=>{setSuggestionRow(null);put("links",v.links.filter((_,pos)=>pos!==index))},!v.links.length),action("افزودن رابطه در ردیف بعد","+","cr-plus",()=>{setSuggestionRow(null);put("links",[...rows.slice(0,index+1),{id:"",draft:""},...rows.slice(index+1)])})),
                             searchRow===index&&h("dialog",{className:"cr-picker","aria-label":"جست‌وجوی مشتری",ref:dialog=>{if(dialog&&!dialog.open){dialog.showModal();dialog.querySelector("input")?.focus()}},onCancel:event=>{event.preventDefault();event.stopPropagation();setSearchRow(null)},onKeyDown:event=>{event.stopPropagation();if(event.key==="Enter"&&event.target.tagName==="INPUT")event.preventDefault()}},
@@ -429,7 +426,7 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
         h("button",{type:"submit",value:"new",className:"ce-save-new",disabled:busy},"ذخیره و جدید"),
         h("button",{type:"submit",value:"close",className:"primary ce-save-close",disabled:busy},busy?"در حال ذخیره…":"✓ ذخیره و بستن"),
         h("div", {className:"ce-errors", id:errorId, role:"alert", dir:"rtl"},
-          ...messages.map(text => h("span",{key:text},text))),
+          ...messages.map(({key,text}) => h("span",{key,id:errorId+'-'+key},text))),
       ),
     ),
   );
