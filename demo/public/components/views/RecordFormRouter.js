@@ -1,12 +1,9 @@
-function mmEditActions(cancel,busy){return O.default.createElement(MmRecordActions,{cancel,busy})}
-let MmEditScope;function mmEditScope(){return MmEditScope||(MmEditScope=O.default.createContext(null))}
-function MmRecordActions({cancel,busy}){
- const R=O.default,h=R.createElement,ctx=R.useContext(mmEditScope()),lock=R.useRef(false),[working,setWorking]=R.useState(false),[error,setError]=R.useState('');
- const {row,k,ws,onArchived}=ctx||{},u=ws?.user,allowed=row&&u&&onArchived&&!row.archived&&(u.role==='admin'||((ne[k]?.scope!=='admin')&&(row.assignee===u.id||(k==='tasks'&&u.role==='office_manager'&&row.creator_id===u.id&&ws.targets.includes(row.assignee)))))&&!['contracts','payments'].includes(k)&&!(k==='deals'&&row.stage==='won'||k==='listings'&&row.status==='closed');
- async function remove(){if(lock.current||busy)return;lock.current=true;setWorking(true);try{if(!await maskanMessage({kind:'confirm',title:'حذف این رکورد؟',message:'تغییرات ذخیره‌نشده کنار گذاشته می‌شوند. رکورد از فهرست فعال حذف می‌شود و سوابق مرتبط باقی می‌مانند.'}))return;await sl((k==='contacts'?'contact-archive/':'archive-record/'+k+'/')+encodeURIComponent(row.id),'PUT',{archived:true,version:row.version});await onArchived()}catch(e){setError(e.message||'حذف انجام نشد.')}finally{lock.current=false;setWorking(false)}}
- const btn=(key,label,path,click)=>h('button',{type:key==='edit'?'submit':'button',value:key==='edit'?'close':undefined,'data-detail-action':key,disabled:busy||working,onClick:click},h('svg',{viewBox:'0 0 24 24',width:17,height:17,fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:path})),label);
- return h('span',{className:'mm-edit-strip'},error&&h('small',{role:'alert'},error),btn('cancel','انصراف','M6 6l12 12M18 6L6 18',cancel),allowed&&btn('delete','حذف','M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',remove),btn('edit',busy?'در حال ذخیره…':'ذخیرهٔ تغییرات','M4 16l-1 5 5-1L20 8l-4-4zM14 6l4 4'))}
+function mmEditActions(cancel,busy){
+ const h=O.default.createElement;
+ const btn=(key,label,path,click)=>h('button',{type:key==='edit'?'submit':'button',value:key==='edit'?'close':undefined,'data-detail-action':key,disabled:busy,onClick:click},h('svg',{viewBox:'0 0 24 24',width:17,height:17,fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:path})),label);
+ return h('span',{className:'mm-edit-strip'},btn('cancel','انصراف','M6 6l12 12M18 6L6 18',cancel),btn('edit',busy?'در حال ذخیره…':'ذخیرهٔ تغییرات','M4 16l-1 5 5-1L20 8l-4-4zM14 6l4 4'));
+}
 function mmCreateActions(cancel,busy){const h=O.default.createElement;return h(O.default.Fragment,null,h('button',{type:'button',disabled:busy,onClick:cancel},'انصراف'),h('button',{type:'submit',value:'new',disabled:busy},'ذخیره و جدید'),h('button',{type:'submit',value:'close',className:'primary',disabled:busy},'✓ ذخیره و بستن'))}
 function pcDispatch(props) {
-  return O.default.createElement(mmEditScope().Provider,{value:props},O.default.createElement(props.k === "contacts" ? pcForm : jb, props));
+  return O.default.createElement(props.k === "contacts" ? pcForm : jb, props);
 }
