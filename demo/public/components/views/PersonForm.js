@@ -421,7 +421,7 @@ function CustomerEntry({ frame, row, ws, preset = {}, close, nested, onDone,onNe
       ),
       h(
         "footer",
-        null,
+        row ? null : {'data-mm-create':''},
         button("انصراف", cancel),
         h("button",{type:"submit",value:"new",className:"ce-save-new",disabled:busy},"ذخیره و جدید"),
         h("button",{type:"submit",value:"close",className:"primary ce-save-close",disabled:busy},busy?"در حال ذخیره…":"✓ ذخیره و بستن"),

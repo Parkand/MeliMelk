@@ -121,7 +121,7 @@ function Fb({ ws: t, load: e }) {
             ),
           z.default.createElement(
             "footer",
-            null,
+            {'data-mm-create':''},
             z.default.createElement(
               "button",
               { className: "primary", disabled: n },

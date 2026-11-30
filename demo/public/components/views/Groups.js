@@ -135,7 +135,7 @@ function im({ ws: t, load: e }) {
             ),
           R.default.createElement(
             "footer",
-            null,
+            l === '' ? {'data-mm-create':''} : null,
             R.default.createElement(
               "button",
               { className: "primary", disabled: s },

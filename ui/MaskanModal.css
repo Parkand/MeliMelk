@@ -68,5 +68,11 @@ dialog.mm-shell .mm-notice-host > .mm-notice{box-sizing:border-box;order:-999!im
 .mm-preview{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mm-notice small{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 dialog.mm-shell :is([data-mm-invalid],input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]){outline:2px solid var(--danger,#c64539)!important;outline-offset:-2px;border-color:#c64539!important;box-shadow:0 0 0 2px color-mix(in srgb,#c64539 22%,transparent)!important}
 dialog.mm-shell .mm-notice-host .mm-notice button{flex:none!important;display:grid;place-items:center;min-height:0!important;width:25px!important;height:26px!important;padding:0!important;border-radius:6px;line-height:1}
+/* Creation footers only. RTL flex-end anchors actions at physical left. */
+dialog.mm-shell[open] footer[data-mm-create]{display:flex!important;flex-flow:row nowrap!important;direction:rtl!important;justify-content:flex-end!important;align-items:center!important}
+dialog.mm-shell[open] footer[data-mm-create]>.mm-notice{order:-999!important;flex:1 1 0!important;min-width:0;max-width:none!important;margin:0!important;text-align:right}
+dialog.mm-shell[open] footer[data-mm-create]>button{order:1!important;flex:0 0 auto;margin-inline:0!important}
+dialog.mm-shell[open] footer[data-mm-create]>button.primary{order:2!important}
+dialog.mm-shell[open] footer[data-mm-create]>small{order:0;margin-inline-end:auto}
 .mm-message #mm-message-body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:55dvh;overflow:auto}
 @media(max-width:540px){dialog.mm-shell .mm-notice-host{padding-inline:4px!important;gap:3px!important}dialog.mm-shell .mm-notice-host .mm-notice{padding-inline:2px;gap:1px}dialog.mm-shell .mm-notice-host .mm-notice button{width:21px!important}.mm-notice-host>small{display:none}}
