@@ -137,6 +137,17 @@ function Yb({
             " \u062B\u0628\u062A \u0646\u0634\u062F\u0647 \u0627\u0633\u062A.",
           ),
     );
+  if(t==='deals') {
+    const el=O.default.createElement,title=Ee(t,e,r), field=k=>u.fields.find(f=>f.key===k);
+    const fact=(label,value)=>el('div',{key:label},el('dt',null,label),el('dd',null,value));
+    const row=k=>fact(field(k).label,Xe(field(k),e[k],r));
+    const card=(name,...rows)=>el('section',null,el('h3',null,name),el('dl',null,...rows));
+    const note=(name,k,empty)=>el('section',null,el('h3',null,name),el('p',{style:{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}},String(e[k]??'').trim()||empty));
+    const contract=l.user.role==='admin'&&!['won','lost'].includes(e.stage)&&el('button',{type:'button',onClick:()=>i('contracts',{deal_id:e.id})},'ثبت قرارداد');
+    return el(MaskanModal,{frame,title,expand:true,size:'wide',extra:{className:'task-detail'},heading:el('div',{className:'pc-card-heading task-heading'},el('span',{className:'pc-card-avatar','aria-hidden':true},el(j,{name:'deals',size:24})),el('small',null,'پرونده‌های معامله'),el('h2',{title},title))},
+      el('div',{className:'modal-scroll task-content'},el('div',{className:'task-pair'},card('مشخصات پرونده',row('contact_id'),row('listing_id')),card('وضعیت و پیگیری',row('stage'),row('follow_on'),fact('مسئول',l.team.find(p=>p.id===e.assignee)?.name||'—'))),note(field('next_step').label,'next_step','توضیحی ثبت نشده است.'),note(field('terms').label,'terms','شرط یا پیشنهادی ثبت نشده است.'),history),
+      el('footer',{className:'mp-foot mm-detail-foot'},detail(contract)));
+  }
   if(t==='listings') {
     const el=O.default.createElement, title=Ee(t,e,r);
     const fact=key=>{const field=u.fields.find(item=>item.key===key); if(!field)return null;
