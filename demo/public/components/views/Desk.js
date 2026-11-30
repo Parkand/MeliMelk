@@ -73,6 +73,7 @@ function om({ section: t = "home" }) {
       "\u0628\u0627 \u0645\u0648\u0641\u0642\u06CC\u062A \u0630\u062E\u06CC\u0631\u0647 \u0634\u062F.",
     );
     let K = (await v())?.data[k]?.find((q) => q.id === S);
+    if (!o.row) { u(q=>q===o?(o.prev??null):q); return; }
     u((q) =>
       q !== o
         ? q
@@ -298,7 +299,7 @@ function om({ section: t = "home" }) {
         ws: i,
         row: o.row,
         preset: o.preset,
-        onNew: o.k==="contacts"?async()=>{await v();u(current=>current===o?{type:"editor",k:"contacts",prev:o.prev,revision:(o.revision||0)+1}:current);y("ذخیره شد؛ پروندهٔ جدید آماده است.")}:undefined,
+        onNew: !o.row?async()=>{await v();u(current=>current===o?{type:"editor",k:o.k,preset:o.preset,prev:o.prev,revision:(o.revision||0)+1}:current);y("ذخیره شد؛ پروندهٔ جدید آماده است.")}:undefined,
         onDone: T,
         close: p,
         nested: !!o.prev,

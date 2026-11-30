@@ -1,4 +1,5 @@
 function Fb({ ws: t, load: e }) {
+  const [revision,renew]=z.useState(0);
   let [l, a] = (0, z.useState)(!1),
     [n, i] = (0, z.useState)(!1),
     [s, setInlineMessage] = (0, z.useState)(""),
@@ -32,7 +33,7 @@ function Fb({ ws: t, load: e }) {
         mmDialog,
         {
           title: "\u0627\u0641\u0632\u0648\u062F\u0646 \u0639\u0636\u0648",
-          guardCancel: true,
+          key:revision, guardCancel: true,
           blocked: n,
           close: () => !n && a(!1),
         },
@@ -41,9 +42,9 @@ function Fb({ ws: t, load: e }) {
           {
             onSubmit: async (u) => {
               (u.preventDefault(), i(!0), o(""));
-              let r = Object.fromEntries(new FormData(u.currentTarget));
+              const another=u.nativeEvent?.submitter?.value==='new';let r = Object.fromEntries(new FormData(u.currentTarget));
               try {
-                (await sl("team", "POST", r), a(!1), await e());
+                (await sl("team", "POST", r), another?renew(x=>x+1):a(!1), await e());
               } catch (c) {
                 o(c.message);
               } finally {
@@ -122,16 +123,7 @@ function Fb({ ws: t, load: e }) {
           z.default.createElement(
             "footer",
             {'data-mm-create':''},
-            z.default.createElement(
-              "button",
-              { className: "primary", disabled: n },
-              "\u0627\u06CC\u062C\u0627\u062F \u062D\u0633\u0627\u0628",
-            ),
-            z.default.createElement(
-              "button",
-              { type: "button", disabled: n, onClick: () => a(!1) },
-              "\u0627\u0646\u0635\u0631\u0627\u0641",
-            ),
+            mmCreateActions(()=>a(false),n),
           ),
         ),
       ),

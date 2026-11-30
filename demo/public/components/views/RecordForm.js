@@ -4,7 +4,7 @@ function jb({
   row: e,
   preset: l = {},
   ws: a,
-  onDone: n,
+  onDone: n, onNew,
   close: i,
   nested: s,
 }) {
@@ -35,6 +35,7 @@ function jb({
     x = (E, S) => c((k) => ({ ...k, [E]: S })),
     M = async (E) => {
       E.preventDefault();
+      const another=!e && E.nativeEvent?.submitter?.value==='new';
       let S = E.currentTarget.querySelector('[data-missing="yes"]');
       if (S) {
         (g(
@@ -51,7 +52,7 @@ function jb({
           { ...r, ...(h ? { followup: { title: d, due_at: v } } : {}) },
         );
         await maskanMessage({kind:'success',title:'ذخیره شد',message:'اطلاعات با موفقیت ذخیره شد.'});
-        await n(k.id);
+        if(another) await onNew(k.id); else await n(k.id);
       } catch (k) {
         g(k.message||'وضعیت اتصال را بررسی کنید.');
       } finally {
@@ -275,7 +276,7 @@ function jb({
     if (!m && (!frame || !mmDirty || await maskanMessage({kind:'confirm',title:'خروج بدون ذخیره؟',message:'تغییرات این فرم ذخیره نشده‌اند.'}))) i();
   };
   const localEntry=O.useRef({prev:s}).current;
-  if(t==='properties') return O.default.createElement(O.default.Fragment,null,O.default.createElement(MaskanPropertyForm,{frame:frame||{entry:localEntry,back:i,all:i},row:e,groups:N,gallery:galleryOf(r),changeGallery:g=>x('galleryDraft',g),work:_,fields:o.fields,renderField:T,address:r.address,lat:r.latitude,lon:r.longitude,pick:(latitude,longitude,address)=>c(prev=>({...prev,latitude,longitude,address})),team:a.team,admin:a.user.role==='admin',assignee:r.assignee,setAssignee:value=>x('assignee',value),save:M,busy:m,dirty:mmDirty,error:p}),ownerMode==='create'&&O.default.createElement(pcForm,{ws:a,nested:true,preset:{category:'owner'},close:()=>setOwnerMode(''),onDone:(id,person)=>{setAdded(prev=>[...prev,{...person,id}]);x('owner_id',id);setOwnerMode('')}}));
+  if(t==='properties') return O.default.createElement(O.default.Fragment,null,O.default.createElement(MaskanPropertyForm,{frame:frame||{entry:localEntry,back:i,all:i},row:e,groups:N,gallery:galleryOf(r),changeGallery:g=>x('galleryDraft',g),work:_,fields:o.fields,renderField:T,address:r.address,lat:r.latitude,lon:r.longitude,pick:(latitude,longitude,address)=>c(prev=>({...prev,latitude,longitude,address})),team:a.team,admin:a.user.role==='admin',assignee:r.assignee,setAssignee:value=>x('assignee',value),cancel:mmCancel,save:M,busy:m,dirty:mmDirty,error:p}),ownerMode==='create'&&O.default.createElement(pcForm,{ws:a,nested:true,preset:{category:'owner'},close:()=>setOwnerMode(''),onDone:(id,person)=>{setAdded(prev=>[...prev,{...person,id}]);x('owner_id',id);setOwnerMode('')}}));
   if(t==='demands'){
     const el=O.default.createElement, title=e?'ویرایش تقاضا':'ثبت تقاضا';
     const pages=['متقاضی','مشخصات ملک'];
@@ -290,7 +291,7 @@ function jb({
       el('form',{className:'te-form',onSubmit:submit,noValidate:true},
         el('nav',{'aria-label':'بخش‌های تقاضا'},pages.map((name,j)=>el('button',{key:name,type:'button','aria-pressed':taskTab===j,onClick:()=>setTaskTab(j)},name))),
         el('div',{className:'modal-scroll te-body'},pages.map((name,j)=>el('section',{key:name,'aria-label':name,'data-step':j,hidden:taskTab!==j,className:'te-grid'},...o.fields.filter(z=>step(z.key)===j).map(T),el('h3',{className:'demand-subheading'},j===0?'بودجه':'یادداشت'),...o.fields.filter(z=>step(z.key)===j+2).map(T),j===1&&a.user.role==='admin'&&el('label',null,'مسئول',el('select',{value:r.assignee,onChange:ev=>x('assignee',ev.target.value)},a.team.filter(person=>person.active).map(person=>el('option',{key:person.id,value:person.id},person.name))))))),
-        p&&el('p',{className:'error',role:'alert'},p),el('footer',{className:'mp-foot','data-mm-create':e?undefined:''},el('button',{type:'submit',className:'primary',disabled:m},el(j,{name:'check'}),m?'در حال ذخیره…':'ذخیره'),el('button',{type:'button',onClick:mmCancel,disabled:m},'انصراف'))));
+        p&&el('p',{className:'error',role:'alert'},p),el('footer',{className:'mp-foot','data-mm-create':e?undefined:''},!e?mmCreateActions(mmCancel,m):el(O.default.Fragment,null,el('button',{type:'submit',className:'primary',disabled:m},el(j,{name:'check'}),m?'در حال ذخیره…':'ذخیره'),el('button',{type:'button',onClick:mmCancel,disabled:m},'انصراف')))));
   }
   if(t==='tasks'||t==='visits'){
     const visit=t==='visits';
@@ -315,7 +316,7 @@ function jb({
     ];
     return el(MaskanModal,{frame:frame||{entry:localEntry,back:i,all:i},title,heading:el('div',{className:'te-identity'},el(j,{name:visit?'visits':'tasks'}),el('div',null,el('strong',null,title),!visit&&el('small',null,e?.title||'پروندهٔ جدید وظیفه'))),expand:true,size:'wide',blocked:m,dirty:mmDirty,extra:{className:visit?'te13 task22 visit-form':e?'te13 task22 te-edit':'te13 task22'}},
       el('form',{onSubmit:submit,noValidate:true,className:'te-form'},el('nav',{'aria-label':visit?'بخش‌های بازدید':'بخش‌های وظیفه'},tabs.map((s,j)=>el('button',{key:s,type:'button','aria-pressed':taskTab===j,onClick:()=>setTaskTab(j)},el(taskIcon,{index:j}),s))),el('div',{className:'modal-scroll te-body'},!visit&&!e&&taskTab!==nextTab&&el('h3',{className:'te-section-title'},el(taskIcon,{index:taskTab}),tabs[taskTab]),visit?visitPanes:el(O.default.Fragment,null,el('section',{className:'te-grid task-info','data-step':0,hidden:taskTab!==0},...keys.filter(key=>!e||key!=='due_at').map(field),...o.fields.filter(z=>!keys.includes(z.key)&&z.key!=='result').map(T)),el('section',{className:'te-grid','data-step':1,hidden:taskTab!==1},!e&&field('result'),el(Jd,{ws:a,row:e,form:r,set:c}),e&&field('result'),!e&&followUp),e&&el('section',{className:'te-grid','data-step':2,hidden:taskTab!==2},field('due_at'),followUp)),h&&el('section',{className:'te-grid te-next','data-step':nextTab,hidden:taskTab!==nextTab},settings,el('button',{type:'button',className:'te-cancel-next',title:'انصراف از پیگیری بعدی','aria-label':'انصراف از پیگیری بعدی',onClick:()=>{f(false);setTaskTab(nextTab-1)}},el('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,'aria-hidden':true},el('path',{d:'M9 5 4 10l5 5M5 10h9a5 5 0 0 1 0 10'})))),p&&el('p',{role:'alert',className:'error'},p)),
-      el('footer',{className:'mp-foot','data-mm-create':e?undefined:''},el('button',{type:'submit',className:'primary',disabled:m},el(j,{name:'check'}),m?'در حال ذخیره…':'ذخیره'),el('button',{type:'button',disabled:m,onClick:mmCancel},'انصراف'))));
+      el('footer',{className:'mp-foot','data-mm-create':e?undefined:''},!e?mmCreateActions(mmCancel,m):el(O.default.Fragment,null,el('button',{type:'submit',className:'primary',disabled:m},el(j,{name:'check'}),m?'در حال ذخیره…':'ذخیره'),el('button',{type:'button',disabled:m,onClick:mmCancel},'انصراف')))));
   }
   return O.default.createElement(
     mmDialog,
@@ -457,6 +458,7 @@ function jb({
       O.default.createElement(
         "footer",
         t === "tasks" && e ? {className:"mp-foot"} : e ? null : {'data-mm-create':''},
+        !e?mmCreateActions(mmCancel,m):O.default.createElement(O.default.Fragment,null,
         O.default.createElement(
           "button",
           { className: "primary", disabled: m },
@@ -469,6 +471,7 @@ function jb({
           "button",
           { type: "button", onClick: mmCancel, disabled: m },
           "\u0627\u0646\u0635\u0631\u0627\u0641",
+        ),
         ),
       ),
     ),

@@ -1,4 +1,5 @@
 function im({ ws: t, load: e }) {
+  const [revision,renew]=R.useState(0);
   let [l, a] = (0, R.useState)(null),
     [n, setInlineMessage] = (0, R.useState)(""),
     i = (message) => maskanFeedback(setInlineMessage,message,'error'),
@@ -9,7 +10,7 @@ function im({ ws: t, load: e }) {
     r = (f) => t.team.find((d) => d.id === f)?.name;
   async function c(f) {
     f.preventDefault();
-    let d = new FormData(f.currentTarget);
+    const another=l==='' && f.nativeEvent?.submitter?.value==='new';let d = new FormData(f.currentTarget);
     (o(!0), i(""));
     try {
       (await sl("groups" + (l ? "/" + l : ""), l ? "PUT" : "POST", {
@@ -17,7 +18,7 @@ function im({ ws: t, load: e }) {
         manager_id: d.get("manager"),
         members: d.getAll("members"),
       }),
-        a(null),
+        another?renew(x=>x+1):a(null),
         await e());
     } catch (y) {
       i(y.message);
@@ -51,7 +52,7 @@ function im({ ws: t, load: e }) {
           title: l
             ? "\u0627\u0641\u0632\u0648\u062F\u0646 \u0645\u0634\u0627\u0648\u0631 \u0628\u0647 \u06AF\u0631\u0648\u0647"
             : "\u062A\u0639\u0631\u06CC\u0641 \u06AF\u0631\u0648\u0647",
-          icon: "team",
+          key:revision, guardCancel:l==='', icon: "team",
           blocked: s,
           close: () => !s && a(null),
         },
@@ -136,7 +137,7 @@ function im({ ws: t, load: e }) {
           R.default.createElement(
             "footer",
             l === '' ? {'data-mm-create':''} : null,
-            R.default.createElement(
+            l === ''?mmCreateActions(()=>a(null),s):R.default.createElement(
               "button",
               { className: "primary", disabled: s },
               "\u0630\u062E\u06CC\u0631\u0647",
