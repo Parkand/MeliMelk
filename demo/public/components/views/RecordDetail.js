@@ -13,7 +13,7 @@ function Pd6Body({row:e,model:u,data:r,team,photo,history}){
  const h=O.default.createElement, field=k=>u.fields.find(d=>d.key===k), val=k=>field(k)&&e[k]!=null&&e[k]!==''?Xe(field(k),e[k],r):null, cell=(k,title,suffix='')=>h('div',{key:k,'data-field':k},h('dt',null,title),h('dd',null,k==='assignee'?(team.find(v=>v.id===e.assignee)?.name||'—'):val(k)!=null?String(val(k))+suffix:'—')), coords=[e.latitude,e.longitude], valid=coords.every((v,i)=>v!=null&&String(v).trim()!==''&&Number.isFinite(Number(v))&&Math.abs(Number(v))<=(i?180:90));
  return h('div',{className:'pd6'},h('style',null,`dialog.mm-shell[open][data-size=wide]:has(.pd6),dialog.mm-shell[open][data-size=wide]:has(.pd6)>.modal-scroll{overflow:hidden!important}dialog.mm-shell[open][data-size=wide]:has(.pd6)>.modal-scroll{display:flex!important;flex:1 1 0!important;min-height:0!important;padding:0!important}dialog.mm-shell[open][data-size=wide]:has(.pd6)>footer{overflow:visible!important;height:auto!important;flex:0 0 auto!important;flex-wrap:wrap}dialog.mm-shell[open][data-size=wide]:has(.pd6)>footer button{margin:0}.pd6{--stage:clamp(52px,20dvh,145px);box-sizing:border-box;width:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(6px,2vh,16px);padding:clamp(8px,2vh,18px) clamp(10px,3vw,34px);color:var(--mp-text)}.pd6-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,3vw,28px)}.pd6-media>div{min-width:0}.pd6-media b{display:block;margin-bottom:6px;font-weight:550}.pd6-media section{margin:0;padding:0;border:0;display:block}.pd6-stage,.pd6-map{box-sizing:border-box;height:var(--stage)!important;overflow:hidden;border:1px solid var(--mp-line,#d9e1df);border-radius:9px;background:#ebefeb}.pd6-stage{position:relative;display:grid;place-items:center}.pd6-stage img{height:100%;width:100%;min-height:0;object-fit:contain}.pd6-stage button{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;min-height:0;padding:0;right:5px}.pd6-stage button:last-child{right:auto;left:5px}.pd6-media small,.pd6-media section>a{display:inline-block;font-size:.85em;margin-top:4px}.pd6-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--mp-soft,#f5f8f5);border:1px solid var(--mp-line,#d9e1df);border-radius:10px;padding:0 clamp(10px,2vw,22px);overflow-wrap:anywhere}.pd6-scroll{container-type:inline-size}.pd6 .pd7-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:0 12px;margin:0;padding:4px 0}.pd7-facts>div{min-width:0;padding:4px 0;border-bottom:1px solid var(--mp-line,#ddd);line-height:1.35}.pd7-facts dt{font-size:.82em}.pd7-facts dd{margin:1px 0 0;font-weight:550}.pd7-facts{direction:rtl}.pd7-facts>[data-field=address],.pd7-facts>[data-field=note]{grid-column:span 3}.pd7-facts>[data-field=assignee]{grid-column-start:1}.pd6-coords{display:inline-block;margin-inline:6px;font-size:.75em;font-weight:400;opacity:.72}@container(max-width:480px){.pd6 .pd7-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pd7-facts>[data-field=address],.pd7-facts>[data-field=note]{grid-column:span 1}}.pd6 .property-history{margin:8px 0}@media(max-height:450px){.pd6{--stage:48px;gap:4px;padding-block:4px}.pd6-media b{margin:0}.pd6-lead{padding:4px 0}}`),h('div',{className:'pd6-media'},h('div',null,h('b',null,'گالری ملک'),h(Pd6Gallery,{value:galleryOf(e)})),h('div',null,h('b',null,'موقعیت ملک',valid&&h('bdi',{dir:'ltr',className:'pd6-coords'},coords.map(Number).join(', '))),h(DetailPin,{lat:e.latitude,lon:e.longitude}))),h('div',{className:'pd6-scroll',role:'region','aria-label':'خلاصه و جزئیات ملک',tabIndex:0},h('dl',{className:'pd7-facts'},cell('kind','نوع ملک'),cell('owner_id','مالک'),cell('title','نام یا کد داخلی ملک'),cell('built_year','سال ساخت'),cell('area','مساحت',' متر مربع'),cell('rooms','تعداد اتاق'),cell('floor_count','تعداد طبقات ساختمان'),cell('unit_floor','طبقهٔ واحد'),cell('district','محله'),cell('address','نشانی'),cell('elevator','آسانسور'),cell('storage_room','انباری'),cell('parking','پارکینگ'),cell('assignee','مسئول'),cell('note','یادداشت')),history));
 }
-function VisitDetail({frame,row,ws,related,canEdit,edit,open}) {
+function VisitDetail({detail,frame,row,ws,related,canEdit,edit,open}) {
   const R=O.default,h=R.createElement, body=R.useRef(null);
   const [compact,setCompact]=R.useState(false),[page,setPage]=R.useState(0),[cursor,setCursor]=R.useState(0);
   R.useLayoutEffect(()=>{const el=body.current, measure=()=>setCompact(el.clientWidth<640 || el.clientHeight<385);measure();const observer=new ResizeObserver(measure);observer.observe(el);return ()=>observer.disconnect()},[]);
@@ -25,9 +25,9 @@ function VisitDetail({frame,row,ws,related,canEdit,edit,open}) {
   const feedback=h('section',null,h('h3',null,'بازخورد و دلیل رد یا پسند'),row.feedback?h('button',{className:'visit-text',type:'button',title:'نمایش متن کامل بازخورد',onClick:()=>maskanMessage({kind:'info',title:'بازخورد بازدید',message:row.feedback,action:'بستن',cancel:''})},row.feedback):h('p',null,'هنوز بازخوردی ثبت نشده است.'));
   const index=Math.min(cursor,Math.max(0,related.length-1)),pair=related[index];
   const history=h('section',null,h('h3',null,'سوابق مرتبط · '+F.format(related.length)),pair?h('div',{className:'visit-history'},h('button',{type:'button',className:'visit-text',onClick:()=>open(pair[0].key,pair[1])},pair[0].single+' | '+Ee(pair[0].key,pair[1],ws.data)),related.length>1&&h(R.Fragment,null,h('button',{type:'button',disabled:index===0,onClick:()=>setCursor(index-1),'aria-label':'سابقه قبلی'},'‹'),h('small',null,F.format(index+1)+'/'+F.format(related.length)),h('button',{type:'button',disabled:index+1===related.length,onClick:()=>setCursor(index+1),'aria-label':'سابقه بعدی'},'›'))):h('p',null,'هنوز سابقه‌ای برای این بازدید ثبت نشده است.'));
-  return h(MaskanModal,{frame,title:'بازدید | '+title,expand:true,extra:{className:'task-detail visit-detail'},heading:h('div',{className:'pc-card-heading task-heading'},h('span',{className:'pc-card-avatar','aria-hidden':true},h(j,{name:'calendar',size:24})),h('small',null,'برنامهٔ بازدید'),h('h2',{title},title))},h('div',{ref:body,className:'modal-scroll task-content'},compact?h(R.Fragment,null,h('nav',{'aria-label':'بخش‌های بازدید'},labels.map((v,i)=>h('button',{key:v,type:'button','aria-pressed':page===i,onClick:()=>setPage(i)},v))),[...parts,feedback,history][page]):h(R.Fragment,null,h('div',{className:'task-pair'},...parts),feedback,history)),h('div',{className:'mp-foot'},canEdit&&h('button',{className:'mp-edit',type:'button',title:'ویرایش بازدید','aria-label':'ویرایش بازدید',onClick:()=>edit('visits',row)},h('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,'aria-hidden':true},h('path',{d:'m4 16-1 5 5-1L20 8l-4-4Zm10-10 4 4'})))));
+  return h(MaskanModal,{frame,title:'بازدید | '+title,expand:true,extra:{className:'task-detail visit-detail'},heading:h('div',{className:'pc-card-heading task-heading'},h('span',{className:'pc-card-avatar','aria-hidden':true},h(j,{name:'calendar',size:24})),h('small',null,'برنامهٔ بازدید'),h('h2',{title},title))},h('div',{ref:body,className:'modal-scroll task-content'},compact?h(R.Fragment,null,h('nav',{'aria-label':'بخش‌های بازدید'},labels.map((v,i)=>h('button',{key:v,type:'button','aria-pressed':page===i,onClick:()=>setPage(i)},v))),[...parts,feedback,history][page]):h(R.Fragment,null,h('div',{className:'task-pair'},...parts),feedback,history)),h('footer',{className:'mp-foot mm-detail-foot'},detail()));
 }
-function DemandDetail43({frame,title,facts,matches,count,history,canEdit,edit}) {
+function DemandDetail43({detail,frame,title,facts,matches,count,history,canEdit,edit}) {
   const el=O.default.createElement,[page,setPage]=O.useState(0);
   const labels=['مشخصات تقاضا','فایل‌های منطبق ('+F.format(count)+')','سوابق مرتبط'];
   const icons=['demands','listings','tasks'];
@@ -35,8 +35,13 @@ function DemandDetail43({frame,title,facts,matches,count,history,canEdit,edit}) 
     el('form',{className:'te-form',onSubmit:event=>event.preventDefault()},
       el('nav',{'aria-label':'بخش‌های جزئیات تقاضا'},labels.map((label,i)=>el('button',{type:'button',key:i,'aria-pressed':page===i,onClick:()=>setPage(i)},el(j,{name:icons[i]}),label))),
       el('div',{key:page,className:'modal-scroll te-body','aria-label':labels[page]},[facts,matches,history][page]),
-      el('footer',{className:'mp-foot'},canEdit&&el('button',{className:'primary',type:'button',onClick:edit},'ویرایش تقاضا'),el('button',{type:'button',onClick:frame.back},'بازگشت'))));
+      el('footer',{className:'mp-foot mm-detail-foot'},detail())));
 }
+function mmDetailActions({frame,allowed,edit,remove,extras}){
+ const R=O.default,h=R.createElement,[busy,setBusy]=R.useState(false),[err,setErr]=R.useState(''),lock=R.useRef(false);
+ async function run(){if(lock.current)return;lock.current=true;try{if(!await maskanMessage({kind:'confirm',title:'حذف این مورد؟',message:'رکورد از فهرست فعال کنار می‌رود؛ سوابق مرتبط باقی می‌مانند.'}))return;setBusy(true);await remove()}catch(e){setErr(e.message||'حذف انجام نشد.')}finally{lock.current=false;setBusy(false)}}
+ const btn=(label,key,path,click)=>h('button',{type:'button','data-detail-action':key,disabled:busy,onClick:click},h('svg',{width:17,height:17,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:path})),label);
+ return h(R.Fragment,null,h('span',{className:'mm-detail-extra'},extras,err&&h('span',{role:'alert'},err)),btn('انصراف','cancel','M6 6l12 12M18 6L6 18',frame.back),allowed&&btn('حذف','delete','M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',run),allowed&&btn('ویرایش','edit','M4 16l-1 5 5-1L20 8l-4-4zM14 6l4 4',edit));}
 function Yb({
   frame,
   k: t,
@@ -53,7 +58,7 @@ function Yb({
   const gallery=['photo_url','photo_url_2','photo_url_3'];
   function renderPhoto(d){const photo=photoLink(e[d.key]);return photo ? O.default.createElement('a',{href:photo.href,target:'_blank',rel:'noopener noreferrer',dir:'auto'},d.label+' ('+photo.hostname+')') : 'ثبت نشده';}
   let u = t==='properties'?physicalPropertyModel():t==='demands'?demandFormModel():ne[t],
-    r = l.data,
+    r = Object.fromEntries(Object.entries(l.data).map(([k,v])=>[k,[...v,...(l.archivedRefs?.[k]||[])]])),
     c =
       (l.user.role === "admin" ||
         e.assignee === l.user.id ||
@@ -67,20 +72,22 @@ function Yb({
         (t === "listings" && e.status === "closed")
       ),
     h = Object.values(ne).flatMap((d) =>
-      r[d.key]
+      l.data[d.key]
         .filter((y) =>
           d.fields.some((v) => v.target === t && y[v.key] === e.id),
         )
         .map((y) => [d, y]),
     ),
-    f = t === "demands" ? Bb(e, r.listings, r.properties) : [];
-  if (t === 'visits') return O.default.createElement(VisitDetail,{key:e.id,frame,row:e,ws:l,related:h,canEdit:c,edit:n,open:s});
-  if (t === "tasks") return O.default.createElement(TaskDetail, {frame, row:e, ws:l, related:h, canEdit:c, edit:n, create:i, open:s});
+    f = t === "demands" ? Bb(e, l.data.listings, l.data.properties) : [];
+  const detail=(extras)=>O.default.createElement(mmDetailActions,{frame,extras,allowed:c&&!e.archived,edit:()=>n(t,e),remove:async()=>{await sl(t==='contacts'?'contact-archive/'+encodeURIComponent(e.id):'archive-record/'+t+'/'+encodeURIComponent(e.id),'PUT',{version:e.version,archived:true});if(!await refresh())throw Error('حذف ثبت شد؛ صفحه را تازه کنید.');a()}});
+  const viewWs={...l,data:r};
+  if (t === 'visits') return O.default.createElement(VisitDetail,{key:e.id,frame,row:e,detail,ws:viewWs,related:h,canEdit:c,edit:n,open:s});
+  if (t === "tasks") return O.default.createElement(TaskDetail, {frame, row:e, detail,ws:viewWs, related:h, canEdit:c, edit:n, create:i, open:s});
   if (t === "contacts")
     return O.default.createElement(MaskanPersonCard, {
       frame,
       refresh: refresh,
-      person: e,
+      detail,person: e,
       ws: l,
       related: h,
       canEdit: c,
@@ -224,12 +231,12 @@ function Yb({
             "\u0641\u0627\u06CC\u0644\u06CC \u0645\u0646\u0637\u0628\u0642 \u0628\u0627 \u0627\u06CC\u0646 \u0634\u0631\u0627\u06CC\u0637 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.",
           ),
       );
-    if(t==='demands')return O.default.createElement(DemandDetail43,{key:e.id,frame,title:Ee(t,e,r),facts,matches,count:f.length,history,canEdit:c,edit:()=>n(t,e)});
+    if(t==='demands')return O.default.createElement(DemandDetail43,{key:e.id,frame,title:Ee(t,e,r),facts,matches,count:f.length,history,detail,canEdit:c,edit:()=>n(t,e)});
     return O.default.createElement(mmDialog,{frame,icon:t,title:u.single+' | '+Ee(t,e,r),nested:o,close:a},facts,
     t!=='properties' && history,
     O.default.createElement(
       "footer",
-      null,
+      {className:"mm-detail-foot"},detail(O.default.createElement(O.default.Fragment,null,
       t === "tasks" &&
         Kd(e, l).length > 0 &&
         O.default.createElement(
@@ -247,13 +254,6 @@ function Yb({
           "\u062A\u0639\u0631\u06CC\u0641 \u0632\u06CC\u0631\u06A9\u0627\u0631",
         ),
       t === "properties" && O.default.createElement("button", {onClick: () => i("listings", {property_id:e.id})}, "عرضهٔ این ملک"),
-      c &&
-        O.default.createElement(
-          "button",
-          { className: "primary", onClick: () => n(t, e) },
-          "\u0648\u06CC\u0631\u0627\u06CC\u0634 ",
-          u.single,
-        ),
       t === "contacts" &&
         O.default.createElement(
           O.default.Fragment,
@@ -293,12 +293,7 @@ function Yb({
           { onClick: () => i("contracts", { deal_id: e.id }) },
           "\u062B\u0628\u062A \u0642\u0631\u0627\u0631\u062F\u0627\u062F",
         ),
-      t === "contracts" &&
-        O.default.createElement(
-          "button",
-          { onClick: () => i("payments", { contract_id: e.id }) },
-          "\u062B\u0628\u062A \u062F\u0631\u06CC\u0627\u0641\u062A",
-        ),
+      )),
     ),
   );
 }

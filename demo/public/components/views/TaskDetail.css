@@ -32,3 +32,9 @@ dialog.visit-detail.task-detail > .task-content{overflow:hidden;gap:.45rem}
 .visit-detail .task-content section>.visit-text,.visit-detail .visit-history .visit-text{display:block;text-align:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%;margin:0;padding:.2em .5em;min-width:0}
 .visit-detail .visit-history,.visit-detail nav{display:flex;align-items:center;gap:.35rem;min-width:0}
 .visit-detail .visit-history small{white-space:nowrap}.visit-detail nav button{flex:1;min-width:0;padding:.2em;white-space:nowrap}.visit-detail nav button[aria-pressed=true]{font-weight:bold;box-shadow:inset 0 -2px currentColor}
+
+dialog.mm-shell[open] footer.mm-detail-foot{display:flex!important;flex-direction:row!important;direction:rtl;align-items:center;justify-content:flex-end!important;gap:.45rem;flex-wrap:wrap}
+dialog.mm-shell[open] footer.mm-detail-foot>.mm-detail-extra{display:flex;align-items:center;gap:.4rem;flex:1 1 auto;margin-inline-end:auto}
+dialog.mm-shell[open] footer.mm-detail-foot>button[data-detail-action]{display:inline-flex!important;align-items:center;gap:.4em;width:auto!important;min-width:max-content;padding-inline:.8em!important;margin:0!important;order:0!important;background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+dialog.mm-shell[open] footer.mm-detail-foot>button[data-detail-action=edit]{color:var(--warn)!important;border-color:currentColor!important;background:color-mix(in srgb,var(--warn) 12%,var(--paper))!important}
+dialog.mm-shell[open] footer.mm-detail-foot>button[data-detail-action=delete]{color:var(--bad)!important;border-color:currentColor!important;background:color-mix(in srgb,var(--bad) 12%,var(--paper))!important}

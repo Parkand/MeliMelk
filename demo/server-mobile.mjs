@@ -51,6 +51,7 @@ if(!process.env.PGPASSWORD)throw Error('Start with start-daftar-pg.ps1 (PostgreS
 const db=await connect('postgresql://daftar_app@127.0.0.1:5432/daftar_migration');
 await db.tx(q=>q('SELECT id FROM users LIMIT 1'));
 (await import('../core/service.mjs')).enableMaskanPersons();
+await db.tx(q=>q('CREATE TABLE IF NOT EXISTS maskan_hidden_records(entity TEXT NOT NULL,record_id TEXT NOT NULL,PRIMARY KEY(entity,record_id))'));
 await db.tx(q=>q('CREATE TABLE IF NOT EXISTS maskan_contact_state(contact_id TEXT PRIMARY KEY REFERENCES contacts(id), archived INTEGER NOT NULL CHECK(archived IN (0,1)))'));
 await db.tx(async q=>{
  const columns={rooms:'bigint',built_year:'bigint',unit_floor:'bigint',floor_count:'bigint',elevator:'text',storage_room:'text'};

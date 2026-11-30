@@ -1,5 +1,6 @@
 import {catalog} from './model.mjs';
 const schema=[
+ `CREATE TABLE IF NOT EXISTS maskan_hidden_records(entity TEXT NOT NULL,record_id TEXT NOT NULL,PRIMARY KEY(entity,record_id))`,
  `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, pass TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','agent')), active INTEGER NOT NULL DEFAULT 1)`,
  `CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires BIGINT NOT NULL)`,
  `CREATE TABLE IF NOT EXISTS attempts (key_hash TEXT PRIMARY KEY, hits INTEGER NOT NULL, until_ms BIGINT NOT NULL)`,

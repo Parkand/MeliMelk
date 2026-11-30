@@ -1,4 +1,4 @@
-function TaskDetail({frame,row,ws,related,canEdit,edit,create,open}) {
+function TaskDetail({detail,frame,row,ws,related,canEdit,edit,create,open}) {
   const h=O.default.createElement, fields=ne.tasks.fields;
   const value=k=>Xe(fields.find(f=>f.key===k),row[k],ws.data);
   const fact=(label,text)=>h('div',{key:label},h('dt',null,label),h('dd',null,text||'—'));
@@ -11,5 +11,5 @@ function TaskDetail({frame,row,ws,related,canEdit,edit,create,open}) {
       group('ارتباط‌ها',fact('شخص مرتبط',value('contact_id')),fact('فایل مرتبط',value('listing_id')))),
       h('section',null,h('h3',null,'نتیجه یا توضیحات'),h('p',null,row.result||'هنوز توضیحی ثبت نشده است.')),
       h('section',null,h('h3',null,'سوابق مرتبط · '+F.format(related.length)),related.length?related.map(([kind,item])=>h('button',{key:kind.key+':'+item.id,type:'button',onClick:()=>open(kind.key,item)},kind.single+' | '+Ee(kind.key,item,ws.data))):h('p',null,'هنوز سابقه‌ای برای این وظیفه ثبت نشده است.'))),
-    (canEdit||sub)&&h('div',{className:'mp-foot'},canEdit&&button('ویرایش وظیفه',()=>edit('tasks',row),true),sub&&h('div',null,button('تعریف زیرکار',()=>create('tasks',{parent_id:row.id,assignee:'',due_at:row.due_at,contact_id:row.contact_id,listing_id:row.listing_id})))))
+    h('footer',{className:'mp-foot mm-detail-foot'},detail(sub&&h('div',null,button('تعریف زیرکار',()=>create('tasks',{parent_id:row.id,assignee:'',due_at:row.due_at,contact_id:row.contact_id,listing_id:row.listing_id}))))))
 }
