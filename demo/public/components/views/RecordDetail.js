@@ -66,7 +66,7 @@ function Yb({
           l.user.role === "office_manager" &&
           e.creator_id === l.user.id &&
           l.targets.includes(e.assignee))) &&
-      !["contracts", "payments"].includes(t) &&
+      t!=='payments' && (t!=='contracts'||(l.user.role==='admin'&&!Object.values(ne).some(meta=>meta.fields.some(f=>f.target==='contracts'&&l.data[meta.key]?.some(row=>row[f.key]===e.id)))) ) &&
       !(
         (t === "deals" && e.stage === "won") ||
         (t === "listings" && e.status === "closed")
@@ -137,6 +137,14 @@ function Yb({
             " \u062B\u0628\u062A \u0646\u0634\u062F\u0647 \u0627\u0633\u062A.",
           ),
     );
+  if(t==='contracts'){
+    const el=O.default.createElement,title=Ee(t,e,r),fact=(name,value)=>el('div',{key:name},el('dt',null,name),el('dd',null,value));
+    const row=key=>{const field=u.fields.find(z=>z.key===key);return fact(field.label,Xe(field,e[key],r)+(field.type==='money'&&e[key]!=null?' تومان':''))};
+    const card=(name,...rows)=>el('section',null,el('h3',null,name),el('dl',null,...rows));
+    const received=r.payments.filter(p=>p.contract_id===e.id).reduce((sum,p)=>sum+p.amount,0);
+    return el(MaskanModal,{frame,title,expand:true,size:'wide',extra:{className:'task-detail'},heading:el('div',{className:'pc-card-heading task-heading'},el('span',{className:'pc-card-avatar','aria-hidden':true},el(j,{name:'contracts',size:24})),el('small',null,'قراردادها'),el('h2',{title},title))},
+      el('div',{className:'modal-scroll task-content'},el('div',{className:'task-pair'},card('مشخصات قرارداد',row('code'),row('deal_id'),fact('مسئول',l.team.find(p=>p.id===e.assignee)?.name||'—')),card('تاریخ‌ها و کمیسیون',row('signed_on'),row('end_on'),row('commission'),fact('ماندهٔ کمیسیون',F.format(e.commission-received)+' تومان'))),el('section',null,el('h3',null,'خلاصه تعهدات'),el('p',{style:{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}},String(e.terms??'').trim()||'تعهدی ثبت نشده است.')), !c&&el('p',{className:'notice'},'این قرارداد دارای وصولی یا سابقهٔ وابسته است و قابل ویرایش یا حذف نیست.'),history),el('footer',{className:'mp-foot mm-detail-foot'},detail()));
+  }
   if(t==='deals') {
     const el=O.default.createElement,title=Ee(t,e,r), field=k=>u.fields.find(f=>f.key===k);
     const fact=(label,value)=>el('div',{key:label},el('dt',null,label),el('dd',null,value));
