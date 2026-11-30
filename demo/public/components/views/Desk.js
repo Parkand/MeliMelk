@@ -113,6 +113,7 @@ function om({ section: t = "home" }) {
           "\u062A\u0644\u0627\u0634 \u062F\u0648\u0628\u0627\u0631\u0647",
         ),
     );
+  const advisor=t==='demands'&&new URLSearchParams(location.search).has('advisor');
   let E = [
     [
       "\u0645\u06CC\u0632 \u06A9\u0627\u0631",
@@ -120,7 +121,7 @@ function om({ section: t = "home" }) {
     ],
     [
       "\u0627\u0637\u0644\u0627\u0639\u0627\u062A \u062F\u0641\u062A\u0631",
-      ["contacts", "properties", "listings", "demands"],
+      ["contacts", "properties", "listings", "demands", "advisor"],
     ],
     [
       "\u0645\u0639\u0627\u0645\u0644\u0647 \u0648 \u0645\u0627\u0644\u06CC",
@@ -174,31 +175,31 @@ function om({ section: t = "home" }) {
         },
         E.map(
           ([S, k]) =>
-            k.some((B) => Fr(B, i.user.role)) &&
+            k.some((B) => Fr(B==='advisor'?'demands':B, i.user.role)) &&
             U.default.createElement(
               "div",
               { key: S },
               U.default.createElement("small", null, S),
               k
-                .filter((B) => Fr(B, i.user.role))
+                .filter((B) => Fr(B==='advisor'?'demands':B, i.user.role))
                 .map((B) =>
                   U.default.createElement(
                     "a",
                     {
                       key: B,
-                      title: e ? Xi[B] : void 0,
-                      "aria-label": Xi[B],
-                      href: "/desk/" + B,
-                      className: t === B ? "selected" : "",
-                      "aria-current": t === B ? "page" : void 0,
+                      title: e ? (B==='advisor'?'دستیار مشاور':Xi[B]) : void 0,
+                      "aria-label": (B==='advisor'?'دستیار مشاور':Xi[B]),
+                      href: B==='advisor'?'/desk/demands?advisor=1':'/desk/'+B,
+                      className: (advisor?B==='advisor':t===B) ? "selected" : "",
+                      "aria-current": (advisor?B==='advisor':t===B) ? "page" : void 0,
                     },
                     U.default.createElement(j, {
-                      name: B === "workflow" ? "tasks" : B,
+                      name: B==='advisor'?'demands':B === "workflow" ? "tasks" : B,
                     }),
                     U.default.createElement(
                       "span",
                       { className: "rail-label" },
-                      Xi[B],
+                      (B==='advisor'?'دستیار مشاور':Xi[B]),
                     ),
                   ),
                 ),
@@ -226,7 +227,7 @@ function om({ section: t = "home" }) {
           { className: "desk-page-name" },
           t === "home" && i.user.role !== "agent"
             ? "\u0645\u06CC\u0632 \u0645\u062F\u06CC\u0631\u06CC\u062A \u062F\u0641\u062A\u0631"
-            : Xi[t],
+            : advisor?'دستیار مشاور':Xi[t],
         ),
         U.default.createElement("span", { className: "spacer" }),
         U.default.createElement("small", null, Tt(zt().slice(0, 10))),
@@ -264,7 +265,7 @@ function om({ section: t = "home" }) {
               "\u062A\u0644\u0627\u0634 \u062F\u0648\u0628\u0627\u0631\u0647",
             ),
           ),
-        t === "workflow"
+        advisor ? U.default.createElement(AdvisorDesk,M) : t === "workflow"
           ? U.default.createElement(Rh, null)
           : t === "home"
             ? i.user.role === "agent"
@@ -321,3 +322,10 @@ function om({ section: t = "home" }) {
       ),
   ));
 }
+
+function AdvisorDesk({ws,open}){
+const R=U,E=R.default.createElement,params=new URLSearchParams(location.search),demand=ws.data.demands.find(d=>d.id===params.get('demand')),names={kind:'نوع معامله',property_kind:'نوع ملک',district:'محله‌ها (با ویرگول جدا کنید)',min_area:'حداقل متراژ',rooms:'تعداد اتاق',built_year:'سال ساخت',unit_floor:'طبقه واحد',floor_count:'تعداد طبقات',parking:'پارکینگ',elevator:'آسانسور',storage_room:'انباری',budget:'قیمت خرید',max_deposit:'ودیعه',max_rent:'اجارهٔ ماهانه'},enums={kind:{sale:'خرید',rent:'اجاره'},property_kind:{apartment:'آپارتمان',villa:'ویلایی',office:'اداری',shop:'مغازه',land:'زمین',warehouse:'انبار'}},feature={yes:'الزامی',prefer:'ترجیحی'};for(const k of ['parking','elevator','storage_room'])enums[k]=feature;
+const [c,C]=R.useState(()=>Object.fromEntries(Object.keys(names).filter(k=>demand?.[k]!=null&&demand[k]!=='any').map(k=>[k,demand[k]]))),[tol,T]=R.useState({}),[text,X]=R.useState(''),[note,N]=R.useState(''),[busy,B]=R.useState(false),[rows,V]=R.useState(null),[previous,H]=R.useState('');const money=c.kind==='sale'?['budget']:c.kind==='rent'?['max_deposit','max_rent']:[],fmt=x=>new Intl.NumberFormat('fa-IR').format(x),clear=()=>{V(null);N('')};
+async function run(ai){B(true);clear();try{let criteria=c;if(ai){const request=[previous,text].filter(Boolean).join('\n');const a=await sl('advisor/parse','POST',{criteria:c,text:request});criteria=a.criteria;C(criteria);if(a.question){N(a.question);H(request.slice(-1000));X('');return}H('');X('')}const r=await sl('advisor/search','POST',{criteria,tolerance:tol});V(r)}catch(err){N(err.message)}finally{B(false)}}
+const label=(k,child)=>E('label',{key:k,style:{display:'grid',gap:'.3rem'}},names[k],child),input=k=>label(k,enums[k]?E('select',{value:c[k]??'',onChange:e=>{C({...c,[k]:e.target.value});clear()}},E('option',{value:''},'تعیین نشده'),Object.entries(enums[k]).map(([v,t])=>E('option',{key:v,value:v},t))):E('input',{type:k==='district'?'text':'number',step:1,value:c[k]??'',onChange:e=>{C({...c,[k]:e.target.value});clear()}}));const grid={display:'grid',gap:'.75rem',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,12rem),1fr))'};
+return E('section',{dir:'rtl',style:{display:'grid',gap:'1rem'}},E('fieldset',{disabled:busy,style:{display:'grid',gap:'.8rem',minWidth:0,border:'1px solid var(--line)',borderRadius:'1rem',padding:'1rem'}},E('legend',null,demand?'جست‌وجو برای تقاضای '+(ws.data.contacts.find(x=>x.id===demand.contact_id)?.name||demand.id):'جست‌وجوی فایل عرضه'),E('label',null,'مشتری چه ملکی می‌خواهد؟',E('textarea',{style:{width:'100%'},value:text,maxLength:1500,onChange:e=>X(e.target.value),placeholder:'مثلاً آپارتمان دوخوابه با آسانسور در یوسف‌آباد…'})),E('small',null,'فقط متن درخواست و شرط‌ها برای OpenAI ارسال می‌شود؛ نام، شماره تماس یا نشانی خصوصی وارد نکنید.'),E('button',{disabled:!text.trim(),onClick:()=>run(true)},'تحلیل درخواست و یافتن فایل'),E('h3',null,'شرط‌های قابل ویرایش'),E('div',{style:grid},Object.keys(names).filter(k=>!['budget','max_deposit','max_rent'].includes(k)).map(input)),E('div',{style:grid},money.map(k=>E('section',{className:'panel',style:{padding:'.75rem'},key:k},input(k),E('small',null,'تومان'),E('label',{style:{display:'grid'}},'تلورانس '+fmt(tol[k]||0)+'٪',E('input',{type:'range',min:0,max:100,value:tol[k]||0,onChange:e=>{T({...tol,[k]:+e.target.value});clear()}})),E('small',null,c[k]!=null&&c[k]!==''?'سقف جست‌وجو: '+fmt(Math.floor(Number(c[k])*(100+(tol[k]||0))/100))+' تومان':'بدون سقف تعیین‌شده')))),E('button',{disabled:!c.kind,onClick:()=>run(false)},'یافتن فایل با همین شرط‌ها')),E('div',{role:'status'},busy?'در حال بررسی…':note||(rows?fmt(rows.length)+' فایل پیشنهادی':'')),rows?.map(r=>{const l=ws.data.listings.find(x=>x.id===r.id),p=ws.data.properties.find(x=>x.id===r.property);if(!l||!p)return null;return E('article',{className:'panel',key:r.id,style:{padding:'1rem',display:'grid',gap:'.4rem'}},E('strong',null,[p.title,p.district,p.area!=null?fmt(p.area)+' متر':'',p.rooms!=null?fmt(p.rooms)+' خواب':''].filter(Boolean).join(' · ')),E('span',null,money.map(k=>{const v=l[{budget:'price',max_deposit:'deposit',max_rent:'rent'}[k]];return names[k]+': '+(v==null?'ثبت نشده':fmt(v)+' تومان')}).join(' | ')),E('small',null,Object.keys(r.extra).length?Object.entries(r.extra).map(([k,v])=>names[k]+': '+fmt(v)+' تومان ('+fmt(v*100/c[k])+'٪) بالاتر از بودجه، در محدودهٔ تلورانس').join(' · '):'مطابق شرط‌های الزامی'+(money.some(k=>c[k]!=null&&c[k]!=='')?' و داخل بودجه':'')),r.hits.length>0&&E('small',null,'ترجیح‌های تأمین‌شده: '+r.hits.map(k=>names[k]).join('، ')),E('button',{onClick:()=>open('listings',l)},'مشاهدهٔ فایل'))}),rows?.length===0&&E('p',null,'فایلی با این شرط‌ها پیدا نشد. می‌توانید محله یا تلورانس را تغییر دهید.'))}

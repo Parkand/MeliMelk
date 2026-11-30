@@ -27,11 +27,11 @@ function VisitDetail({detail,frame,row,ws,related,canEdit,edit,open}) {
   const history=h('section',null,h('h3',null,'سوابق مرتبط · '+F.format(related.length)),pair?h('div',{className:'visit-history'},h('button',{type:'button',className:'visit-text',onClick:()=>open(pair[0].key,pair[1])},pair[0].single+' | '+Ee(pair[0].key,pair[1],ws.data)),related.length>1&&h(R.Fragment,null,h('button',{type:'button',disabled:index===0,onClick:()=>setCursor(index-1),'aria-label':'سابقه قبلی'},'‹'),h('small',null,F.format(index+1)+'/'+F.format(related.length)),h('button',{type:'button',disabled:index+1===related.length,onClick:()=>setCursor(index+1),'aria-label':'سابقه بعدی'},'›'))):h('p',null,'هنوز سابقه‌ای برای این بازدید ثبت نشده است.'));
   return h(MaskanModal,{frame,title:'بازدید | '+title,expand:true,extra:{className:'task-detail visit-detail'},heading:h('div',{className:'pc-card-heading task-heading'},h('span',{className:'pc-card-avatar','aria-hidden':true},h(j,{name:'calendar',size:24})),h('small',null,'برنامهٔ بازدید'),h('h2',{title},title))},h('div',{ref:body,className:'modal-scroll task-content'},compact?h(R.Fragment,null,h('nav',{'aria-label':'بخش‌های بازدید'},labels.map((v,i)=>h('button',{key:v,type:'button','aria-pressed':page===i,onClick:()=>setPage(i)},v))),[...parts,feedback,history][page]):h(R.Fragment,null,h('div',{className:'task-pair'},...parts),feedback,history)),h('footer',{className:'mp-foot mm-detail-foot'},detail()));
 }
-function DemandDetail43({detail,frame,title,facts,matches,count,history,canEdit,edit}) {
+function DemandDetail43({demandId,detail,frame,title,facts,matches,count,history,canEdit,edit}) {
   const el=O.default.createElement,[page,setPage]=O.useState(0);
   const labels=['مشخصات تقاضا','فایل‌های منطبق ('+F.format(count)+')','سوابق مرتبط'];
   const icons=['demands','listings','tasks'];
-  return el(MaskanModal,{frame,title:'جزئیات تقاضا | '+title,expand:true,size:'wide',extra:{className:'te13 task22 te-edit demand44'},heading:el('div',{className:'te-identity'},el(j,{name:'demands'}),el('div',null,el('strong',null,'جزئیات تقاضا'),el('small',null,title)))},
+  return el(MaskanModal,{frame,title:'جزئیات تقاضا | '+title,expand:true,size:'wide',extra:{className:'te13 task22 te-edit demand44'},heading:el('div',{className:'te-identity'},el(j,{name:'demands'}),el('div',null,el('strong',null,'جزئیات تقاضا'),el('small',null,title)),el('a',{href:'/desk/demands?advisor=1&demand='+encodeURIComponent(demandId)},'یافتن فایل مناسب'))},
     el('form',{className:'te-form',onSubmit:event=>event.preventDefault()},
       el('nav',{'aria-label':'بخش‌های جزئیات تقاضا'},labels.map((label,i)=>el('button',{type:'button',key:i,'aria-pressed':page===i,onClick:()=>setPage(i)},el(j,{name:icons[i]}),label))),
       el('div',{key:page,className:'modal-scroll te-body','aria-label':labels[page]},[facts,matches,history][page]),
@@ -269,7 +269,7 @@ function Yb({
             "\u0641\u0627\u06CC\u0644\u06CC \u0645\u0646\u0637\u0628\u0642 \u0628\u0627 \u0627\u06CC\u0646 \u0634\u0631\u0627\u06CC\u0637 \u067E\u06CC\u062F\u0627 \u0646\u0634\u062F.",
           ),
       );
-    if(t==='demands')return O.default.createElement(DemandDetail43,{key:e.id,frame,title:Ee(t,e,r),facts,matches,count:f.length,history,detail,canEdit:c,edit:()=>n(t,e)});
+    if(t==='demands')return O.default.createElement(DemandDetail43,{key:e.id,demandId:e.id,frame,title:Ee(t,e,r),facts,matches,count:f.length,history,detail,canEdit:c,edit:()=>n(t,e)});
     return O.default.createElement(mmDialog,{frame,icon:t,title:u.single+' | '+Ee(t,e,r),nested:o,close:a},facts,
     t!=='properties' && history,
     O.default.createElement(
