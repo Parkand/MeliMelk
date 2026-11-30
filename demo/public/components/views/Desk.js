@@ -335,13 +335,13 @@ async function run(ai){
   if(!ai){V(await sl('advisor/search','POST',{criteria:c,tolerance:tol}));return}
   const msg=text.trim(),history=log.filter(m=>!m.failed).slice(-10).map(m=>({role:m.role,text:m.body.slice(0,650)}));
   const memory=log.slice().reverse().find(m=>typeof m.memory==='string')?.memory||'';
-  const latest=log.slice().reverse().find(m=>Array.isArray(m.rows));const scope=latest?.scope||null,previous=latest?.rows.map(r=>r.id)||[];
+  const latest=log.slice().reverse().find(m=>!m.failed&&Array.isArray(m.rows));const scope=latest?.scope||null,previous=latest?.rows.map(r=>r.id)||[],pendingMoney=latest?.pendingMoney||'';
   X('');L(xs=>[...xs,{role:'user',body:msg},{role:'assistant',body:''}]);
-  const res=await fetch('/api/advisor/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:msg,history,previous,scope,form:c,memory})});
+  const res=await fetch('/api/advisor/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:msg,history,previous,scope,form:c,memory,pendingMoney})});
   if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'اتصال به سرور برقرار نشد.');
   if(!res.body)throw Error('جریان پاسخ در دسترس نیست.');
   const reader=res.body.getReader(),dec=new TextDecoder();let buf='',body='',complete=false;
-  try{while(!complete){const {value,done}=await reader.read();buf+=dec.decode(value,{stream:!done});const lines=buf.split('\n');buf=lines.pop();for(const line of lines){if(!line.startsWith('data:'))continue;const event=JSON.parse(line.slice(5));if(event.error)throw Error(event.error);if(typeof event.text==='string'){body+=event.text;update({body})}if(event.done){complete=true;update({body,rows:event.rows,scope:event.scope,memory:event.memory});break}}if(done)break}}
+  try{while(!complete){const {value,done}=await reader.read();buf+=dec.decode(value,{stream:!done});const lines=buf.split('\n');buf=lines.pop();for(const line of lines){if(!line.startsWith('data:'))continue;const event=JSON.parse(line.slice(5));if(event.error)throw Error(event.error);if(typeof event.text==='string'){body+=event.text;update({body})}if(event.done){complete=true;update({body,rows:event.rows,scope:event.scope,memory:event.memory,pendingMoney:event.pendingMoney||''});break}}if(done)break}}
   finally{await reader.cancel().catch(()=>{})}
   if(!complete)throw Error('پاسخ کامل نرسید. لطفاً دوباره تلاش کنید.');
  }catch(e){if(ai)update({body:e.message||'پاسخ دریافت نشد.',failed:true,rows:null});else N(e.message)}finally{lock.current=false;B(false)}
