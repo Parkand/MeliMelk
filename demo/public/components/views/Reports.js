@@ -1,118 +1,12 @@
-function Ib({ ws: t, open: e }) {
-  let l = t.data,
-    a = zt(),
-    n = l.tasks.filter(Jr),
-    i = l.deals.filter((f) => !["won", "lost"].includes(f.stage)),
-    s = l.visits.filter((f) => f.status === "planned"),
-    o = l.contacts.filter(
-      (f) =>
-        f.category !== "partner" &&
-        ![...n, ...s, ...i].some((d) => d.contact_id === f.id),
-    ),
-    u = Object.fromEntries(l.contracts.map((f) => [f.id, 0]));
-  for (let f of l.payments) u[f.contract_id] += f.amount;
-  let r = l.contracts.reduce((f, d) => f + BigInt(d.commission), 0n),
-    c = l.payments.reduce((f, d) => f + BigInt(d.amount), 0n),
-    h = [
-      "\u0642\u0631\u0627\u0631\u062F\u0627\u062F",
-      "\u06A9\u0645\u06CC\u0633\u06CC\u0648\u0646 (\u062A\u0648\u0645\u0627\u0646)",
-      "\u0648\u0635\u0648\u0644 (\u062A\u0648\u0645\u0627\u0646)",
-      "\u0645\u0627\u0646\u062F\u0647 (\u062A\u0648\u0645\u0627\u0646)",
-    ];
-  return z.default.createElement(
-    z.default.Fragment,
-    null,
-    z.default.createElement(sm, {
-      text: "\u06AF\u0632\u0627\u0631\u0634 \u062F\u0641\u062A\u0631",
-    }),
-    z.default.createElement(
-      "div",
-      { className: "finance" },
-      [
-        [
-          "\u06A9\u0645\u06CC\u0633\u06CC\u0648\u0646 \u062A\u0648\u0627\u0641\u0642\u200C\u0634\u062F\u0647",
-          r,
-        ],
-        ["\u0648\u0635\u0648\u0644\u200C\u0634\u062F\u0647", c],
-        ["\u0645\u0627\u0646\u062F\u0647 \u0648\u0635\u0648\u0644", r - c],
-      ].map(([f, d]) =>
-        z.default.createElement(
-          "div",
-          { key: f },
-          z.default.createElement("small", null, f),
-          z.default.createElement(
-            "b",
-            null,
-            F.format(d),
-            " ",
-            z.default.createElement(
-              "small",
-              null,
-              "\u062A\u0648\u0645\u0627\u0646",
-            ),
-          ),
-        ),
-      ),
-    ),
-    z.default.createElement(MmLedger,{name:'reports',title:'وضعیت وصول هر قرارداد',exportName:'commission',fields:[['code',h[0]],['due',h[1]],['paid',h[2]],['remaining',h[3]],['bucket','وضعیت']],rows:l.contracts.map(f=>{const paid=BigInt(u[f.id]||0),due=BigInt(f.commission);return {id:f.id,record:f,code:f.code,due:F.format(due),paid:F.format(paid),remaining:F.format(due-paid),bucket:mmCollection(f,paid)}}),actions:[['open','قرارداد']],act:(_,r)=>e('contracts',r.record),groupField:'bucket'}),
-    z.default.createElement(
-      "div",
-      { className: "board gap" },
-      z.default.createElement(
-        "section",
-        { className: "panel" },
-        z.default.createElement(
-          "header",
-          null,
-          z.default.createElement(
-            "h2",
-            null,
-            "\u0645\u0634\u062A\u0631\u06CC\u200C\u0647\u0627\u06CC \u0628\u062F\u0648\u0646 \u0627\u0642\u062F\u0627\u0645 \u0628\u0627\u0632",
-          ),
-        ),
-        o.map((f) =>
-          z.default.createElement(
-            "button",
-            { key: f.id, className: "line", onClick: () => e("contacts", f) },
-            z.default.createElement("span", null, f.name),
-            z.default.createElement(j, { name: "arrow" }),
-          ),
-        ),
-        !o.length && z.default.createElement(re, null),
-      ),
-      z.default.createElement(
-        "section",
-        { className: "panel" },
-        z.default.createElement(
-          "header",
-          null,
-          z.default.createElement(
-            "h2",
-            null,
-            "\u067E\u06CC\u06AF\u06CC\u0631\u06CC\u200C\u0647\u0627\u06CC \u0639\u0642\u0628\u200C\u0627\u0641\u062A\u0627\u062F\u0647",
-          ),
-        ),
-        n
-          .filter((f) => f.due_at < a)
-          .map((f) =>
-            z.default.createElement(
-              "button",
-              { key: f.id, className: "line", onClick: () => e("tasks", f) },
-              z.default.createElement(
-                "span",
-                null,
-                z.default.createElement("b", null, f.title),
-                z.default.createElement("small", null, Tt(f.due_at, !0)),
-              ),
-              z.default.createElement(
-                "em",
-                null,
-                t.team.find((d) => d.id === f.assignee)?.name,
-              ),
-            ),
-          ),
-        !n.some((f) => f.due_at < a) && z.default.createElement(re, null),
-      ),
-    ),
-  );
+function Ib({ws,open}) {
+  const R=z.default,E=R.createElement,db=ws.data,[view,setView]=R.useState('finance'),[query,Q]=R.useState(''),[page,P]=R.useState(0);
+  const now=zt(),tasks=db.tasks.filter(Jr),active=new Set([...tasks,...db.visits.filter(x=>x.status==='planned'),...db.deals.filter(x=>!['won','lost'].includes(x.stage))].map(x=>x.contact_id));
+  const contacts=db.contacts.filter(x=>x.category!=='partner'&&!active.has(x.id)),late=tasks.filter(x=>x.due_at&&x.due_at<now).sort((a,b)=>a.due_at.localeCompare(b.due_at));
+  const paid=new Map();let collected=0n,total=0n;for(const p of db.payments){const v=BigInt(p.amount);paid.set(p.contract_id,(paid.get(p.contract_id)||0n)+v);collected+=v;}
+  const rows=db.contracts.map(x=>{const due=BigInt(x.commission),v=paid.get(x.id)||0n;total+=due;return {id:x.id,record:x,code:x.code,due:F.format(due),paid:F.format(v),remaining:F.format(due-v),bucket:mmCollection(x,v),balance:due-v}}).sort((a,b)=>a.balance>b.balance?-1:a.balance<b.balance?1:0);
+  const titles={finance:'وصول قراردادها',tasks:'پیگیری‌های عقب‌افتاده',contacts:'مشتری‌های بدون اقدام باز'},owners=new Map(ws.team.map(x=>[x.id,x.name])),isTask=view==='tasks';
+  const visible=(isTask?late:contacts).filter(x=>bo(isTask?[x.title,owners.get(x.assignee)].join(' '):x.name||'').includes(bo(query.trim()))),last=Math.max(0,Math.ceil(visible.length/10)-1),idx=Math.min(page,last);
+  const css=`.office-r20{display:grid;gap:1rem;min-width:0;padding-block:1rem}.office-r20 h2,.office-r20 p{margin:0}.office-r20 .r20-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem}.office-r20 .r20-stat,.office-r20 .r20-work{border:1px solid var(--line,#bbb);border-radius:1rem;padding:1rem}.office-r20 .r20-stat{display:grid;gap:.4rem;border-inline-start:4px solid currentColor}.office-r20 .r20-stat strong{font-size:1.4rem;font-variant-numeric:tabular-nums}.office-r20 .r20-nav,.office-r20 .r20-pages{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.office-r20 .r20-nav button[aria-pressed=true]{font-weight:700;box-shadow:inset 0 -3px currentColor}.office-r20 .r20-work{display:grid;gap:.85rem;min-width:0}.office-r20 .r20-item{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;text-align:start;padding:.75rem;height:auto}.office-r20 .r20-item span{display:grid;gap:.25rem;min-width:0;overflow-wrap:anywhere}.office-r20 .r20-item small{font-weight:normal}.office-r20 .mm-ledger{min-width:0}.office-r20 input[type=search]{min-width:0;width:100%}`;
+  return E('section',{className:'office-r20',dir:'rtl','aria-label':'گزارش دفتر'},E('style',null,css),E('h2',null,'خلاصهٔ مالی دفتر'),E('div',{className:'r20-stats'},[['کل کمیسیون',total],['وصول‌شده',collected],['ماندهٔ وصول',total-collected]].map(([k,v])=>E('div',{key:k,className:'r20-stat'},E('span',null,k),E('strong',null,F.format(v)),E('small',null,'تومان')))),E('nav',{className:'r20-nav','aria-label':'بخش گزارش'},Object.entries(titles).map(([k,title])=>E('button',{type:'button',key:k,'aria-pressed':k===view,onClick:()=>{setView(k);Q('');P(0)}},title+' ('+F.format(k==='finance'?rows.length:k==='tasks'?late.length:contacts.length)+')'))),
+  view==='finance'?E(MmLedger,{name:'reports',title:'وصول به تفکیک قرارداد',exportName:'commission',fields:[['code','قرارداد'],['due','کمیسیون (تومان)'],['paid','وصول (تومان)'],['remaining','مانده (تومان)'],['bucket','وضعیت']],rows,actions:[['open','مشاهدهٔ قرارداد']],act:(_,r)=>open('contracts',r.record),groupField:'bucket'}):E('section',{className:'r20-work'},E('h2',null,titles[view]),E('p',null,isTask?'ابتدا قدیمی‌ترین موعد را می‌بینید. برای بررسی، پیگیری را باز کنید.':'این مشتری‌ها وظیفه، بازدید یا پروندهٔ معاملهٔ باز ندارند.'),E('input',{type:'search',value:query,'aria-label':isTask?'جست‌وجوی عنوان یا مسئول':'جست‌وجوی مشتری',placeholder:isTask?'جست‌وجوی عنوان یا مسئول…':'جست‌وجوی نام مشتری…',onChange:ev=>{Q(ev.target.value);P(0)}}),visible.slice(idx*10,idx*10+10).map(x=>E('button',{className:'r20-item',key:x.id,onClick:()=>open(view,x)},E('span',null,E('b',null,isTask?x.title:x.name),isTask&&E('small',null,'موعد: '+Tt(x.due_at,true)+' · مسئول: '+(owners.get(x.assignee)||'نامشخص'))),E('span',{'aria-hidden':true},'←'))),!visible.length&&E('p',{role:'status'},query?'نتیجه‌ای برای این جست‌وجو پیدا نشد.':'موردی در این بخش نیست.'),last>0&&E('div',{className:'r20-pages'},E('button',{disabled:idx===0,onClick:()=>P(idx-1)},'قبلی'),E('span',null,'صفحهٔ '+F.format(idx+1)+' از '+F.format(last+1)),E('button',{disabled:idx>=last,onClick:()=>P(idx+1)},'بعدی'))));
 }
