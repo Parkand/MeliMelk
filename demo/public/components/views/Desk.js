@@ -350,10 +350,10 @@ async function run(ai){
   const msg=text.trim(),history=log.filter(m=>!m.failed).slice(-10).map(m=>({role:m.role,text:m.body.slice(0,650)}));
   const memory=log.slice().reverse().find(m=>typeof m.memory==='string')?.memory||'';
   const latest=log.slice().reverse().find(m=>!m.failed&&Array.isArray(m.rows));const scope=latest?.scope||null,previous=latest?.cardIds||latest?.rows.map(r=>r.id)||[],pendingMoney=latest?.pendingMoney||'',valueScope=latest?.valueScope||null;
-  const snapshotRows=latest?.cardIds||previous,normalized=msg.replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));const ordinal=Number(normalized.match(/(?:شماره|ردیف|گزینه|مورد|فایل)\s*(\d+)/)?.[1]);const refId=ordinal>0?snapshotRows[ordinal-1]:null;
-  const shownIds=latest?.allShown||expanded[latest?.viewKey]?snapshotRows:snapshotRows.slice(0,3);const references=[...new Set([...(refId?[refId]:[]),...snapshotRows.slice(0,24)])];
+  const snapshotRows=latest?.cardIds||previous,normalized=msg.replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));const ordinal=Number(normalized.match(/(?:شماره|ردیف|گزینه|مورد)\s*(\d+)/)?.[1]);const refId=ordinal>0?snapshotRows[ordinal-1]:null;
+  const shownIds=latest?.allShown||expanded[latest?.viewKey]?snapshotRows:snapshotRows.slice(0,3);const references=[...new Set([...snapshotRows.slice(0,24),...(refId?[refId]:[])])];
   X('');L(xs=>[...xs,{role:'user',body:msg},{role:'assistant',body:''}]);
-  const res=await fetch('/api/advisor/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:msg,history,previous:references,report:latest?.report,fullReport:latest?.allShown===true||expanded[latest?.viewKey]===true,scope,form:c,memory,pendingMoney,valueScope,focusId:refId||latest?.focusId||null,shownIds:references.filter(id=>shownIds.includes(id))})});
+  const res=await fetch('/api/advisor/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:msg,history,previous:references,report:latest?.report,fullReport:latest?.allShown===true||expanded[latest?.viewKey]===true,scope,form:c,memory,pendingMoney,valueScope,ordinal:Number.isSafeInteger(ordinal)&&ordinal>0?ordinal:null,focusId:refId||latest?.focusId||null,shownIds:references.filter(id=>shownIds.includes(id))})});
   if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'اتصال به سرور برقرار نشد.');
   if(!res.body)throw Error('جریان پاسخ در دسترس نیست.');
   const reader=res.body.getReader(),dec=new TextDecoder();let buf='',body='',complete=false;
