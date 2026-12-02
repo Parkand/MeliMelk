@@ -7,8 +7,8 @@
   "/api/media/[...parts]": "pages/api/media/[...parts].js",
   "/api/preview-photo/[...parts]": "pages/api/preview-photo/[...parts].js",
   "/": "pages/index.js",
-  "/robots.txt": "pages/robots.txt.js",
   "/area/[name]": "pages/area/[name].js",
+  "/robots.txt": "pages/robots.txt.js",
   "/sitemap.xml": "pages/sitemap.xml.js",
   "/property/[key]": "pages/property/[key].js",
   "/404": "pages/404.html"

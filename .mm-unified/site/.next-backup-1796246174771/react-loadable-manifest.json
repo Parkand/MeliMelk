@@ -1,0 +1,14 @@
+{
+  "..\\..\\PublicNext\\node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 5897,
+    "files": [
+      "static/chunks/897.18195ed75bbc1da0.js"
+    ]
+  },
+  "..\\..\\PublicNext\\node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 5620,
+    "files": [
+      "static/chunks/620.d592c4533c7167d9.js"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "pages",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/media/:parts*",
+        "destination": "/api/media/:parts*",
+        "regex": "^/media(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/listings/[key]",
+      "regex": "^/api/listings/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPkey": "nxtPkey"
+      },
+      "namedRegex": "^/api/listings/(?<nxtPkey>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/media/[...parts]",
+      "regex": "^/api/media/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPparts": "nxtPparts"
+      },
+      "namedRegex": "^/api/media/(?<nxtPparts>.+?)(?:/)?$"
+    },
+    {
+      "page": "/api/preview-photo/[...parts]",
+      "regex": "^/api/preview\\-photo/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPparts": "nxtPparts"
+      },
+      "namedRegex": "^/api/preview\\-photo/(?<nxtPparts>.+?)(?:/)?$"
+    },
+    {
+      "page": "/area/[name]",
+      "regex": "^/area/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPname": "nxtPname"
+      },
+      "namedRegex": "^/area/(?<nxtPname>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/property/[key]",
+      "regex": "^/property/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPkey": "nxtPkey"
+      },
+      "namedRegex": "^/property/(?<nxtPkey>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/api/listings",
+      "regex": "^/api/listings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/listings(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    }
+  ],
+  "dataRoutes": [
+    {
+      "page": "/",
+      "dataRouteRegex": "^/_next/data/ZTf9AyXnJMMcFBqzQeZ87/index\\.json$"
+    },
+    {
+      "page": "/area/[name]",
+      "routeKeys": {
+        "nxtPname": "nxtPname"
+      },
+      "dataRouteRegex": "^/_next/data/ZTf9AyXnJMMcFBqzQeZ87/area/([^/]+?)\\.json$",
+      "namedDataRouteRegex": "^/_next/data/ZTf9AyXnJMMcFBqzQeZ87/area/(?<nxtPname>[^/]+?)\\.json$"
+    },
+    {
+      "page": "/property/[key]",
+      "routeKeys": {
+        "nxtPkey": "nxtPkey"
+      },
+      "dataRouteRegex": "^/_next/data/ZTf9AyXnJMMcFBqzQeZ87/property/([^/]+?)\\.json$",
+      "namedDataRouteRegex": "^/_next/data/ZTf9AyXnJMMcFBqzQeZ87/property/(?<nxtPkey>[^/]+?)\\.json$"
+    },
+    {
+      "page": "/robots.txt",
+      "dataRouteRegex": "^/_next/data/ZTf9AyXnJMMcFBqzQeZ87/robots.txt\\.json$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "dataRouteRegex": "^/_next/data/ZTf9AyXnJMMcFBqzQeZ87/sitemap.xml\\.json$"
+    }
+  ],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
