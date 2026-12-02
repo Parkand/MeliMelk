@@ -6,11 +6,15 @@ function MaskanDataGrid({data,group,columns,onAction,toolbar,label,empty,countLa
     const initial=latest.current,compare=new Intl.Collator('fa',{numeric:true});
     const defs=columns.map(c=>c.display?{title:c.title,width:c.width,headerSort:false,hozAlign:'center',headerHozAlign:'center',resizable:false,formatter:c.display}:c.action?{title:c.title,width:c.width||100,headerSort:false,formatter:cell=>{const b=document.createElement('button');b.type='button';b.className='link';b.textContent=c.caption;b.onclick=()=>latest.current.onAction(c.action,cell.getRow().getData());return b;}}:{title:c.title,field:c.field,minWidth:c.minWidth||125,formatter:cell=>document.createTextNode(String(cell.getValue()??'')),sorter:(a,b)=>compare.compare(a??'',b??'')});
     defs.unshift({title:'ردیف',cssClass:'maskan-index',formatter:()=>'',headerSort:false,width:64,hozAlign:'center',headerHozAlign:'center',resizable:false});
-    const t=new globalThis.Tabulator(host.current,{index:'id',textDirection:'rtl',layout:'fitColumns',renderVertical:'basic',pagination:true,paginationMode:'local',paginationSize:25,paginationSizeSelector:false,paginationButtonCount:3,paginationElement:pages.current,locale:'fa',langs:{fa:{pagination:{first:'اول',first_title:'صفحهٔ اول',last:'آخر',last_title:'صفحهٔ آخر',prev:'قبلی',prev_title:'صفحهٔ قبلی',next:'بعدی',next_title:'صفحهٔ بعدی',page_title:'صفحه'}}},height:'min(65vh, 650px)',data:initial.data,columns:defs,groupBy:initial.group||false,groupStartOpen:true,placeholder:empty,groupHeader:(v,n)=>{const b=document.createElement('strong');b.textContent=v+' ('+F.format(n)+')';return b;}});
+    // mm-single-pager-v1
+    const pagerSlot=document.createElement('span');
+    pagerSlot.style.display='contents';
+    pages.current.replaceChildren(pagerSlot);
+    const t=new globalThis.Tabulator(host.current,{index:'id',textDirection:'rtl',layout:'fitColumns',renderVertical:'basic',pagination:true,paginationMode:'local',paginationSize:25,paginationSizeSelector:false,paginationButtonCount:3,paginationElement:pagerSlot,locale:'fa',langs:{fa:{pagination:{first:'اول',first_title:'صفحهٔ اول',last:'آخر',last_title:'صفحهٔ آخر',prev:'قبلی',prev_title:'صفحهٔ قبلی',next:'بعدی',next_title:'صفحهٔ بعدی',page_title:'صفحه'}}},height:'min(65vh, 650px)',data:initial.data,columns:defs,groupBy:initial.group||false,groupStartOpen:true,placeholder:empty,groupHeader:(v,n)=>{const b=document.createElement('strong');b.textContent=v+' ('+F.format(n)+')';return b;}});
     const renumber=()=>{const start=(Math.max(1,t.getPage()||1)-1)*t.getPageSize();host.current?.querySelectorAll('.tabulator-row .tabulator-cell.maskan-index').forEach((cell,i)=>{cell.textContent=F.format(start+i+1);});};
     t.on('renderComplete',renumber);t.on('pageLoaded',renumber);
     table.current=t;t.on('tableBuilt',()=>{if(table.current!==t)return;built.current=true;const s=latest.current;if(s.data!==initial.data)t.setData(s.data);if(s.group!==initial.group)t.setGroupBy(s.group||false);});
-    return ()=>{built.current=false;table.current=null;t.destroy();};
+    return ()=>{built.current=false;table.current=null;try { t.destroy(); } finally { pagerSlot.remove(); }};
   },[columns,empty]);
   React.useEffect(()=>{if(built.current)table.current.setData(data);},[data]);
   React.useEffect(()=>{if(built.current)table.current.setGroupBy(group||false);},[group]);

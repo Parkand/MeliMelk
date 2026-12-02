@@ -1,3 +1,4 @@
+import {deskGrant} from '../.mm-unified/desk-grant.mjs';
 import { composeClient } from './compose-client.mjs';
 // Offline local demo. No third-party server dependencies.
 import {networkInterfaces} from 'node:os';
@@ -76,6 +77,7 @@ const handle=async(req,res)=>{try{
  const local=!siteOrigin&&req.socket.localAddress==='127.0.0.1'&&req.socket.remoteAddress==='127.0.0.1'&&req.headers.host===loopHost;
  if(siteOrigin?req.headers.host!==host:(!local&&(req.headers.host!==host||req.socket.localAddress!==addr||addr==='127.0.0.1')))return send(403,'Use '+origin);
  const expected=local?loopOrigin:origin;const url=new URL(req.url,expected);if(url.origin!==expected)return send(400,'Bad request');
+ if(url.pathname==='/api/desk-public-grants')return await deskGrant(req,url,db,current,send);
  if(await mmUnifiedDispatch(req,res,url,assets))return;
  if(local)res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
  if(url.pathname.startsWith('/api/')){const headers=new Headers();for(const [k,v] of Object.entries(req.headers))if(v!==undefined)headers.set(k,String(v));const hasBody=!['GET','HEAD'].includes(req.method);const request=new Request(url,{method:req.method,headers,...(hasBody?{body:Readable.toWeb(req),duplex:'half'}:{})});const result=await api(request,db,local?loopOrigin:null);res.writeHead(result.status,Object.fromEntries(result.headers));if(result.headers.get('content-type')?.startsWith('text/event-stream')){res.flushHeaders();const stream=Readable.fromWeb(result.body);res.on('close',()=>stream.destroy());stream.on('error',()=>res.destroy());stream.pipe(res)}else res.end(Buffer.from(await result.arrayBuffer()));return}

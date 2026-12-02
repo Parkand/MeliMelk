@@ -786,3 +786,26 @@ dialog.mperson:has(.pc-card-heading) button:not(:where(.mm-shell :is(.mp-head,.m
 :root[data-palette=neon] .error{--status-ink:var(--bad)}
 :root[data-palette=neon] .notice{--status-ink:var(--info)}
 :root[data-palette=neon] :is(.lf-status.lf-active,.lf-status.lf-hold,.lf-status.lf-closed,.error,.notice){color:var(--status-ink);background:color-mix(in srgb,var(--status-ink) 10%,var(--p-paper));border-inline-start:2px solid currentColor}
+
+/* mm-public-neon-v1 */
+:root[data-palette=neon]{--p-bg:#f8faf9;--p-paper:#fff;--p-ink:#20343b;--p-muted:#475d66;--p-line:#b6d3d2;--p-action:#006860;--p-tint:#edf8f6;--seed:#575078;--header-ink:#20343b;--banner:#f6eff6;--end:#edf8f6;--brand-deep:#076a63;--brand-soft:#def1ef;--button-start:#097078;--glow:#834079;--button-ink:white;--pn-card:linear-gradient(125deg,#fff,#f6fbfa) padding-box,linear-gradient(110deg,#c9b7cc,#b6d3d2) border-box;--pn-filter:linear-gradient(90deg,#f9eef7,#fff,#e4f4f3) padding-box,linear-gradient(90deg,#b680aa,#88afbb) border-box;--pn-cta:linear-gradient(105deg,#097078,#58558e,#834079);--pn-shadow:0 3px 12px #253d4810;--pn-ring:#006c75;--pn-field:#f6faf9;--pn-top:#fff}
+:root[data-palette=neon][data-theme=dark]{--p-bg:#181d29;--p-paper:#242d38;--p-ink:#f8faf9;--p-muted:#b6c5c9;--p-line:#586480;--p-action:#91dada;--p-tint:#304449;--seed:#c495cd;--header-ink:#f8faf9;--banner:#343348;--end:#23585b;--brand-deep:#91dada;--brand-soft:#304449;--button-start:#336976;--glow:#653369;--button-ink:white;--pn-card:linear-gradient(125deg,#343348,#23585b) padding-box,linear-gradient(110deg,#895aa5,#586480,#75afb5) border-box;--pn-filter:linear-gradient(90deg,#653369,#383954 50%,#336976) padding-box,linear-gradient(90deg,#ee7bdc,#8272ec,#66fcff) border-box;--pn-cta:linear-gradient(#16132344,#16132344),linear-gradient(100deg,#18bfd2,#5863bc 55%,#bd23b8);--pn-shadow:inset 0 0 8px #a19cc52b,0 0 8px #76598932;--pn-ring:#84e9e4;--pn-field:#202b35;--pn-top:#181d28}
+:root[data-palette=neon] :is(.workspace,.shell){background-color:var(--p-bg);color:var(--p-ink)}
+:root[data-palette=neon] :is(.sidebar,.topbar,dialog){background:var(--pn-top);color:var(--p-ink);border-color:var(--p-line)}
+:root[data-palette=neon] :is(.panel,.card,.lf-stat,.ls-kpis>div,.lf-stats>div){background:var(--pn-card);border:1px solid transparent;border-radius:20px;box-shadow:var(--pn-shadow);color:var(--p-ink)}
+:root[data-palette=neon] :is(.tools,.tabulator .tabulator-header,.pager){background:var(--pn-filter);border:1px solid transparent;color:var(--p-ink)}
+:root[data-palette=neon] .tabulator .tabulator-header .tabulator-col{background:transparent;color:inherit;border-color:var(--p-line)}
+:root[data-palette=neon] :is(.tabulator-row,.tabulator-tableholder){background:var(--p-paper);color:var(--p-ink)}
+:root[data-palette=neon] .tabulator-row:is(:nth-child(even),:hover){background:var(--p-tint)}
+:root[data-palette=neon] .tabulator-row .tabulator-cell{border-color:var(--p-line)}
+:root[data-palette=neon] :is(input:not([type]),input:is([type=text],[type=search],[type=number],[type=email],[type=password],[type=tel]),textarea,select,.maskan-pages button){background-color:var(--pn-field);color:var(--p-ink);border-color:var(--p-line)}
+:root[data-palette=neon] :is(button.primary,.maskan-pages .tabulator-page.active,.sidebar nav a[aria-current=page]){background:var(--pn-cta);color:white;border-color:var(--p-line);box-shadow:var(--pn-shadow)}
+:root[data-palette=neon] .ls-kpis>[aria-pressed=true]{outline:2px solid var(--pn-ring);outline-offset:-2px}
+:root[data-palette=neon] input[type=checkbox]{accent-color:var(--p-action)}
+:root[data-palette=neon] :focus-visible{outline:2px solid var(--pn-ring);outline-offset:2px}
+
+/* mm-neon-public-backdrop-v1 */
+:root[data-palette=neon]{--mm-public-backdrop:radial-gradient(ellipse at 22% 66%,#def1ef,transparent 48%),radial-gradient(ellipse at 82% 80%,#f1e6f2,transparent 45%),linear-gradient(#f8faf9,#f8faf9)}
+:root[data-palette=neon][data-theme=dark]{--mm-public-backdrop:radial-gradient(ellipse 38% 64% at 23% 63%,#135052 0%,transparent 86%),radial-gradient(ellipse 38% 60% at 78% 65%,#49193d 0%,transparent 85%),linear-gradient(#181d29,#181d29)}
+:root[data-palette=neon] .shell .workspace{background:var(--mm-public-backdrop)!important}
+:root[data-palette=neon] .shell .workspace>.content{background:transparent!important}
