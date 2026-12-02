@@ -1,0 +1,1 @@
+import {listings,fresh} from '../../../lib/data.mjs';export default async function handler(req,res){fresh(res);if(req.method!=='GET')return res.status(405).end();const h=(await listings(req)).find(x=>x.key===req.query.key);return h?res.json(h):res.status(404).end()}

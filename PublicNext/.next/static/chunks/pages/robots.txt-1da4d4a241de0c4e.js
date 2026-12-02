@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[221],{2164:(_,n,u)=>{(window.__NEXT_P=window.__NEXT_P||[]).push(["/robots.txt",function(){return u(4918)}])},4918:(_,n,u)=>{"use strict";u.r(n),u.d(n,{__N_SSP:()=>t,default:()=>e});var t=!0;function e(){return null}}},_=>{_.O(0,[636,593,792],()=>_(_.s=2164)),_N_E=_.O()}]);

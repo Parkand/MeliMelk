@@ -1,0 +1,14 @@
+{
+  "/_app": "pages/_app.js",
+  "/_error": "pages/_error.js",
+  "/_document": "pages/_document.js",
+  "/api/listings/[key]": "pages/api/listings/[key].js",
+  "/api/listings": "pages/api/listings.js",
+  "/api/media/[...parts]": "pages/api/media/[...parts].js",
+  "/robots.txt": "pages/robots.txt.js",
+  "/area/[name]": "pages/area/[name].js",
+  "/": "pages/index.js",
+  "/property/[key]": "pages/property/[key].js",
+  "/sitemap.xml": "pages/sitemap.xml.js",
+  "/404": "pages/404.html"
+}
