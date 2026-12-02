@@ -1,0 +1,2 @@
+import {previewPhoto,local,fresh} from '../../../lib/data.mjs';
+export default async function handler(req,res){fresh(res);if(!local(req))return res.status(404).end();if(req.method!=='GET')return res.status(405).end();const [t,i,...rest]=req.query.parts||[];if(rest.length||!/^[a-f0-9]{64}$/.test(t)||!/^\d{1,2}$/.test(i))return res.status(404).end();const b=await previewPhoto(req,t,Number(i));if(!b)return res.status(404).end();res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Content-Type','image/jpeg');res.send(b)}

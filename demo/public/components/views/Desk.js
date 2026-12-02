@@ -230,7 +230,7 @@ function om({ section: t = "home" }) {
             : advisor?(new URLSearchParams(location.search).get('advisor')==='settings'?'تنظیمات AI':'AI'):Xi[t],
         ),
         U.default.createElement("span", { className: "spacer" }),
-        U.default.createElement("a", {className:"mm-public-site-link",href:location.protocol+"//"+location.hostname+":3187/",target:"_blank",rel:"noopener noreferrer",referrerPolicy:"no-referrer",title:"باز کردن سایت عمومی در تب جدید",style:{display:"inline-flex",alignItems:"center",whiteSpace:"nowrap",textDecoration:"none",fontWeight:600,fontSize:".85rem",border:"1px solid currentColor",borderRadius:"8px",padding:".3em .65em",color:"inherit"}}, "نمایش سایت"),
+        U.default.createElement("a", {className:"mm-public-site-link",href:"/",target:"_blank",rel:"noopener noreferrer",referrerPolicy:"no-referrer",title:"باز کردن سایت عمومی در تب جدید",style:{display:"inline-flex",alignItems:"center",whiteSpace:"nowrap",textDecoration:"none",fontWeight:600,fontSize:".85rem",border:"1px solid currentColor",borderRadius:"8px",padding:".3em .65em",color:"inherit"}}, "نمایش سایت"),
         U.default.createElement("small", null, Tt(zt().slice(0, 10))),
         U.default.createElement(
           "button",

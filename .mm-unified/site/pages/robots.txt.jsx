@@ -1,0 +1,1 @@
+export async function getServerSideProps({res}){res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','text/plain');res.end(process.env.MELI_PREVIEW==='1'?'User-agent: *\nDisallow: /\n':'User-agent: *\nDisallow: /api/\nSitemap: https://melimelk.com/sitemap.xml\n');return {props:{}}}export default function Robots(){return null}

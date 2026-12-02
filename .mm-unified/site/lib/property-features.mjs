@@ -1,0 +1,3 @@
+export const labels={elevator:'آسانسور',parking:'پارکینگ',storage_room:'انباری',balcony:'بالکن',terrace:'تراس',lobby:'لابی',security:'نگهبانی',air_conditioning:'تهویه مطبوع',security_door:'درب ضد سرقت',roof_garden:'روف گاردن'};
+export function features(row){return Object.entries(labels).filter(([k])=>['yes','true','1','دارد'].includes(String(row[k]).trim().toLowerCase())).map(([,v])=>v)}
+export function approx(lat,lon){if([lat,lon].some(x=>x==null||String(x).trim()===''))return null;const a=Number(lat),b=Number(lon);return Number.isFinite(a)&&Math.abs(a)<85&&Number.isFinite(b)&&Math.abs(b)<180&&(a!==0||b!==0)?[a,b].map(x=>Math.round(x*100)/100):null}
