@@ -98,31 +98,31 @@
   "dataRoutes": [
     {
       "page": "/",
-      "dataRouteRegex": "^/_next/data/6to2GdmNiXdw9JVpDgD3T/index\\.json$"
+      "dataRouteRegex": "^/_next/data/0ZFSGS4wnpbfnTfxIgpnW/index\\.json$"
     },
     {
       "page": "/area/[name]",
       "routeKeys": {
         "nxtPname": "nxtPname"
       },
-      "dataRouteRegex": "^/_next/data/6to2GdmNiXdw9JVpDgD3T/area/([^/]+?)\\.json$",
-      "namedDataRouteRegex": "^/_next/data/6to2GdmNiXdw9JVpDgD3T/area/(?<nxtPname>[^/]+?)\\.json$"
+      "dataRouteRegex": "^/_next/data/0ZFSGS4wnpbfnTfxIgpnW/area/([^/]+?)\\.json$",
+      "namedDataRouteRegex": "^/_next/data/0ZFSGS4wnpbfnTfxIgpnW/area/(?<nxtPname>[^/]+?)\\.json$"
     },
     {
       "page": "/property/[key]",
       "routeKeys": {
         "nxtPkey": "nxtPkey"
       },
-      "dataRouteRegex": "^/_next/data/6to2GdmNiXdw9JVpDgD3T/property/([^/]+?)\\.json$",
-      "namedDataRouteRegex": "^/_next/data/6to2GdmNiXdw9JVpDgD3T/property/(?<nxtPkey>[^/]+?)\\.json$"
+      "dataRouteRegex": "^/_next/data/0ZFSGS4wnpbfnTfxIgpnW/property/([^/]+?)\\.json$",
+      "namedDataRouteRegex": "^/_next/data/0ZFSGS4wnpbfnTfxIgpnW/property/(?<nxtPkey>[^/]+?)\\.json$"
     },
     {
       "page": "/robots.txt",
-      "dataRouteRegex": "^/_next/data/6to2GdmNiXdw9JVpDgD3T/robots.txt\\.json$"
+      "dataRouteRegex": "^/_next/data/0ZFSGS4wnpbfnTfxIgpnW/robots.txt\\.json$"
     },
     {
       "page": "/sitemap.xml",
-      "dataRouteRegex": "^/_next/data/6to2GdmNiXdw9JVpDgD3T/sitemap.xml\\.json$"
+      "dataRouteRegex": "^/_next/data/0ZFSGS4wnpbfnTfxIgpnW/sitemap.xml\\.json$"
     }
   ],
   "rsc": {
