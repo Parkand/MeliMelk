@@ -1,0 +1,4 @@
+import s from './areas.module.css';
+export function groupAreas(rows){const counts=new Map();for(const {district:n} of rows)if(typeof n==='string'&&n.trim())counts.set(n,(counts.get(n)||0)+1);return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'fa'))}
+const chip=([n,count])=><a key={n} href={'/area/'+encodeURIComponent(n)}><span aria-hidden="true">⌖</span><b>{n}</b><small>{count.toLocaleString('fa-IR')} آگهی</small></a>;
+export default function Areas({areas}){if(!areas.length)return null;return <section dir="rtl" className={s.box} aria-label="جست‌وجو بر اساس محله"><h2>ملک در کدام محله؟</h2><p>تمرکز مسکن ملی بر بازار مشهد و محله‌های لوکس آن است.</p><div className={s.links}>{areas.slice(0,8).map(chip)}</div>{areas.length>8&&<details><summary>نمایش همهٔ محله‌ها</summary><div className={s.links}>{areas.slice(8).map(chip)}</div></details>}</section>}

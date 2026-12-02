@@ -45,6 +45,14 @@
       "namedRegex": "^/api/media/(?<nxtPparts>.+?)(?:/)?$"
     },
     {
+      "page": "/api/preview-photo/[...parts]",
+      "regex": "^/api/preview\\-photo/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPparts": "nxtPparts"
+      },
+      "namedRegex": "^/api/preview\\-photo/(?<nxtPparts>.+?)(?:/)?$"
+    },
+    {
       "page": "/area/[name]",
       "regex": "^/area/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -90,31 +98,31 @@
   "dataRoutes": [
     {
       "page": "/",
-      "dataRouteRegex": "^/_next/data/ZO3cHM3JWKBejLoUXwqom/index\\.json$"
+      "dataRouteRegex": "^/_next/data/2w9lDpJhHgBlOS\\-APM4Gy/index\\.json$"
     },
     {
       "page": "/area/[name]",
       "routeKeys": {
         "nxtPname": "nxtPname"
       },
-      "dataRouteRegex": "^/_next/data/ZO3cHM3JWKBejLoUXwqom/area/([^/]+?)\\.json$",
-      "namedDataRouteRegex": "^/_next/data/ZO3cHM3JWKBejLoUXwqom/area/(?<nxtPname>[^/]+?)\\.json$"
+      "dataRouteRegex": "^/_next/data/2w9lDpJhHgBlOS\\-APM4Gy/area/([^/]+?)\\.json$",
+      "namedDataRouteRegex": "^/_next/data/2w9lDpJhHgBlOS\\-APM4Gy/area/(?<nxtPname>[^/]+?)\\.json$"
     },
     {
       "page": "/property/[key]",
       "routeKeys": {
         "nxtPkey": "nxtPkey"
       },
-      "dataRouteRegex": "^/_next/data/ZO3cHM3JWKBejLoUXwqom/property/([^/]+?)\\.json$",
-      "namedDataRouteRegex": "^/_next/data/ZO3cHM3JWKBejLoUXwqom/property/(?<nxtPkey>[^/]+?)\\.json$"
+      "dataRouteRegex": "^/_next/data/2w9lDpJhHgBlOS\\-APM4Gy/property/([^/]+?)\\.json$",
+      "namedDataRouteRegex": "^/_next/data/2w9lDpJhHgBlOS\\-APM4Gy/property/(?<nxtPkey>[^/]+?)\\.json$"
     },
     {
       "page": "/robots.txt",
-      "dataRouteRegex": "^/_next/data/ZO3cHM3JWKBejLoUXwqom/robots.txt\\.json$"
+      "dataRouteRegex": "^/_next/data/2w9lDpJhHgBlOS\\-APM4Gy/robots.txt\\.json$"
     },
     {
       "page": "/sitemap.xml",
-      "dataRouteRegex": "^/_next/data/ZO3cHM3JWKBejLoUXwqom/sitemap.xml\\.json$"
+      "dataRouteRegex": "^/_next/data/2w9lDpJhHgBlOS\\-APM4Gy/sitemap.xml\\.json$"
     }
   ],
   "rsc": {

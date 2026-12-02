@@ -1,0 +1,1 @@
+import {Html,Head,Main,NextScript} from 'next/document';export default function Doc(){return <Html dir="rtl" lang="fa"><Head><link rel="icon" href="/assets/logo.png"/>{['site','cards','gallery','live'].map(k=><link key={k} rel="stylesheet" href={'/'+k+'.css'}/>)}</Head><body><Main/><NextScript/></body></Html>}

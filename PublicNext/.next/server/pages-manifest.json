@@ -5,10 +5,11 @@
   "/api/listings/[key]": "pages/api/listings/[key].js",
   "/api/listings": "pages/api/listings.js",
   "/api/media/[...parts]": "pages/api/media/[...parts].js",
-  "/robots.txt": "pages/robots.txt.js",
-  "/area/[name]": "pages/area/[name].js",
+  "/api/preview-photo/[...parts]": "pages/api/preview-photo/[...parts].js",
   "/": "pages/index.js",
-  "/property/[key]": "pages/property/[key].js",
+  "/area/[name]": "pages/area/[name].js",
+  "/robots.txt": "pages/robots.txt.js",
   "/sitemap.xml": "pages/sitemap.xml.js",
+  "/property/[key]": "pages/property/[key].js",
   "/404": "pages/404.html"
 }
