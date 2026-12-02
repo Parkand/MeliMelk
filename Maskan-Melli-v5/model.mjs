@@ -1,0 +1,6 @@
+import {createHash} from 'node:crypto';
+export const eligible=`SELECT l.id,l.property_id,l.kind,l.price,l.deposit,l.rent,l.version AS lv,p.version AS pv,p.kind AS type,p.district,p.area,p.rooms FROM listings l JOIN properties p ON p.id=l.property_id WHERE l.status='active' AND l.kind IN ('sale','rent') AND NOT EXISTS (SELECT 1 FROM maskan_hidden_records h WHERE (h.entity='listings' AND h.record_id=l.id) OR (h.entity='properties' AND h.record_id=p.id))`;
+export const token=r=>createHash('sha256').update(JSON.stringify([r.id,r.property_id,r.lv,r.pv])).digest('hex');
+export const types={apartment:'آپارتمان',villa:'ویلا',office:'اداری',shop:'مغازه',land:'زمین',warehouse:'انبار'};
+export const dto=(r,a)=>({key:a.key,title:(r.kind==='sale'?'فروش ':'اجاره ')+(types[r.type]||'ملک'),type:types[r.type]||'ملک',district:r.district,area:r.area,rooms:r.rooms,kind:r.kind,price:r.kind==='sale'?r.price:null,deposit:r.kind==='rent'?r.deposit:null,rent:r.kind==='rent'?r.rent:null,photos:Array.from({length:a.count},(_,i)=>`/media/${a.key}/${i}`)});
+export function gallery(p){let g=p.gallery_v1?JSON.parse(p.gallery_v1):null;const items=g?.items??[p.photo_url,p.photo_url_2,p.photo_url_3].filter(Boolean);if(!Array.isArray(items)||items.length>24)throw Error('Unexpected gallery');const i=g?.cover??0;return [...new Set([items[i],...items].filter(Boolean))]}
