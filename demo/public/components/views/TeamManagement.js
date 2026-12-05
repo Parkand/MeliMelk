@@ -4,30 +4,11 @@ function Fb({ ws: t, load: e }) {
     [n, i] = (0, z.useState)(!1),
     [s, setInlineMessage] = (0, z.useState)(""),
     o = (message) => maskanFeedback(setInlineMessage,message,'error');
-  return z.default.createElement(
-    z.default.Fragment,
-    null,
-    z.default.createElement(sm, {
-      text: "\u0627\u0639\u0636\u0627\u06CC \u062A\u06CC\u0645",
-    }),
-    z.default.createElement(
-      "button",
-      {
-        className: "primary desk-create-fab",
-        onClick: () => {
-          (o(""), a(!0));
-        },
-      },
-      z.default.createElement(j, { name: "plus" }),
-      "\u0639\u0636\u0648 \u062C\u062F\u06CC\u062F",
-    ),
-    z.default.createElement(im, { ws: t, load: e }),
-    z.default.createElement(MmLedger,{name:'team',title:'مسئولیت‌های جاری',fields:[['name','عضو'],['role','نقش'],['tasks','وظایف باز'],['bucket','وضعیت تخصیص']],rows:t.team.map(u=>{const n=t.data.tasks.filter(r=>r.assignee===u.id&&Jr(r)).length;return {id:u.id,name:u.name,role:u.role==='admin'?'مدیر کل':u.role==='office_manager'?'مدیر دفتر':'مشاور',tasks:F.format(n),bucket:!u.active?'غیرفعال':n?'دارای وظیفهٔ باز':'بدون وظیفهٔ باز'}}),groupField:'role'}),
-    z.default.createElement(
-      "p",
-      { className: "hint" },
-      "\u0628\u0631\u0627\u06CC \u0648\u0627\u06AF\u0630\u0627\u0631\u06CC \u0648\u0638\u06CC\u0641\u0647\u060C \u062F\u0631 \u0641\u0631\u0645 \u0648\u06CC\u0631\u0627\u06CC\u0634 \u0622\u0646 \xAB\u0645\u0633\u0626\u0648\u0644\xBB \u0631\u0627 \u062A\u063A\u06CC\u06CC\u0631 \u062F\u0647\u06CC\u062F. \u0627\u0637\u0644\u0627\u0639\u0627\u062A \u062A\u0645\u0627\u0633 \u0648 \u0641\u0627\u06CC\u0644\u200C\u0647\u0627\u06CC \u0639\u0631\u0636\u0647 \u0628\u06CC\u0646 \u0627\u0639\u0636\u0627\u06CC \u0647\u0645\u06CC\u0646 \u062F\u0641\u062A\u0631 \u0645\u0634\u062A\u0631\u06A9\u200C\u0627\u0646\u062F.",
-    ),
+  const h=z.default.createElement,[term,T]=z.useState(''),[groups,G]=z.useState(false),[filter,S]=z.useState('');
+ const columns=z.useMemo(()=>[['name','نام و نام خانوادگی'],['role','نقش'],['teamGroup','گروه'],['status','وضعیت']].map(([field,title])=>({field,title})),[]),norm=v=>String(v||'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim().toLowerCase();
+ const data=z.useMemo(()=>t.team.map(u=>({id:u.id,name:u.name,role:u.role==='admin'?'مدیر کل':u.role==='office_manager'?'مدیر دفتر':'مشاور',teamGroup:t.groups?.find(g=>g.id===u.group_id)?.name||'—',status:u.active===false||u.active===0?'غیرفعال':'فعال'})).filter(r=>(!filter||r.role===filter)&&norm([r.name,r.role,r.teamGroup].join(' ')).includes(norm(term))),[t.team,t.groups,term,filter]);
+ const toolbar=()=>h('div',{className:'tools'},h('label',{className:'search'},h('input',{type:'search',value:term,'aria-label':'جست‌وجوی عضو',placeholder:'نام، نقش یا گروه…',onChange:e=>T(e.target.value)})),h('select',{'aria-label':'فیلتر نقش',value:filter,onChange:e=>S(e.target.value)},['','مدیر کل','مدیر دفتر','مشاور'].map(r=>h('option',{key:r,value:r},r||'همهٔ نقش‌ها'))),h('button',{'aria-expanded':groups,onClick:()=>G(!groups)},groups?'بستن گروه‌ها':'مدیریت گروه‌ها'),h('button',{type:'button',className:'primary',onClick:()=>{o('');a(true)}},'＋ افزودن عضو'));
+ return h(z.default.Fragment,null,h(MaskanDataGrid,{columns,data,group:'',toolbar,label:'اعضای تیم',empty:'عضوی پیدا نشد.',countLabel:n=>F.format(n)+' عضو'}),groups&&h(im,{ws:t,load:e}),
     l &&
       z.default.createElement(
         mmDialog,
@@ -129,3 +110,7 @@ function Fb({ ws: t, load: e }) {
       ),
   );
 }
+
+/* mmTeamProfile1 */
+
+/* mm-team-profile-v2 */

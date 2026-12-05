@@ -53,6 +53,8 @@ const db=await connect('postgresql://daftar_app@127.0.0.1:5432/daftar_migration'
 const mmUnifiedDispatch=await (await import('../.mm-unified/unified.mjs')).setup(db);
 
 await db.tx(q=>q('SELECT id FROM users LIMIT 1'));
+await db.tx(q=>q('CREATE TABLE IF NOT EXISTS mm_private_profile(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, details TEXT NOT NULL)'));
+await db.tx(q=>q('CREATE TABLE IF NOT EXISTS mm_personal_avatar(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,pixels TEXT NOT NULL CHECK(length(pixels)=12288))'));
 (await import('../core/service.mjs')).enableMaskanPersons();
 await db.tx(q=>q('CREATE TABLE IF NOT EXISTS maskan_hidden_records(entity TEXT NOT NULL,record_id TEXT NOT NULL,PRIMARY KEY(entity,record_id))'));
 await db.tx(q=>q('CREATE TABLE IF NOT EXISTS maskan_contact_state(contact_id TEXT PRIMARY KEY REFERENCES contacts(id), archived INTEGER NOT NULL CHECK(archived IN (0,1)))'));
@@ -91,3 +93,7 @@ const server=createServer(handle);
 console.log(fresh?`Demo login: ${email}\nInitial demo password: ${password}\nSave this password; it is not printed on subsequent starts.`:'Existing demo retained. Use the password from the first start (or your changed password).');
 server.on('error',async e=>{console.error('Demo server:',e.message);await db.close();process.exitCode=1});server.listen(port,siteOrigin||addr==='127.0.0.1'?'127.0.0.1':'0.0.0.0',()=>console.log(`Daftar demo: ${origin}/login`));
 for(const s of ['SIGINT','SIGTERM'])process.once(s,()=>{server.close(async()=>{await db.close();process.exit(0)})});
+
+/* mmTeamProfile1 */
+
+/* mm-team-profile-v2 */

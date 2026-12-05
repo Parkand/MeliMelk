@@ -8,6 +8,9 @@ function jb({
   close: i,
   nested: s,
 }) {
+  /* listing-create-tabs-v1 */
+  const listingTabs=t==='listings',[listingTab,selectListingTab]=O.default.useState(0),invalidPending=O.default.useRef(false);
+  function revealListingError(ev){const input=ev.target,section=input.closest('[data-listing-step]');if(!section||invalidPending.current==='report')return;ev.preventDefault();if(invalidPending.current)return;invalidPending.current=true;selectListingTab(Number(section.dataset.listingStep));requestAnimationFrame(()=>{try{invalidPending.current='report';input.focus();input.reportValidity?.()}finally{invalidPending.current=false}})}
   let o = t==='properties'?physicalPropertyModel():t==='demands'?demandFormModel():ne[t],
     u = zt().slice(0, 10),
     [r, c] = (0, O.useState)(() =>
@@ -270,6 +273,11 @@ function jb({
             o.fields.filter((E) => E.type !== "long").map((E) => E.key),
           ],
         ];
+  if(listingTabs){const money=['price','rent','deposit'],keys=N.flatMap(group=>group[2]);N=[['مشخصات عرضه','listings',keys.filter(k=>!money.includes(k))],['قیمت و شرایط مالی','contracts',keys.filter(k=>money.includes(k))]].filter(group=>group[2].length)}
+  /* deal-create-layout-v1 */
+  const dc=t==='deals'&&!e,[dcPage,dcSet]=O.default.useState(0),dcPending=O.default.useRef(false),dcEl=O.default.createElement;
+  function dcInvalid(ev){const input=ev.target,panel=input.closest('[data-dc]');if(!panel||dcPending.current==='report')return;ev.preventDefault();if(dcPending.current)return;dcPending.current=true;dcSet(Number(panel.dataset.dc));requestAnimationFrame(()=>{try{dcPending.current='report';input.focus();input.reportValidity?.()}finally{dcPending.current=false}})}
+  function dcPanel(i){return dc?{'data-dc':i,hidden:dcPage!==i}:{} }
   const baseline = O.useRef(r);
   const mmDirty =
     JSON.stringify(baseline.current) !== JSON.stringify(r) || h || !!d || !!v;
@@ -349,22 +357,26 @@ function jb({
       dirty: mmDirty,
       blocked: m,
       icon: t,
+      heading:listingTabs?O.default.createElement('div',{className:'cl-identity',dir:'rtl'},O.default.createElement('span',{className:'cl-avatar'},O.default.createElement(j,{name:'listings',size:28})),O.default.createElement('div',null,O.default.createElement('strong',null,e?'ویرایش فایل':'ثبت فایل جدید'),O.default.createElement('small',null,'پروندهٔ عرضهٔ ملک'))):undefined,
       title:
         (e ? "\u0648\u06CC\u0631\u0627\u06CC\u0634 " : "\u062B\u0628\u062A ") +
         o.single,
+      ...(dc?{heading:dcEl('div',{className:'cl-identity',dir:'rtl'},dcEl('span',{className:'cl-avatar'},dcEl(j,{name:'deals',size:28})),dcEl('div',null,dcEl('strong',null,'ثبت پرونده'),dcEl('small',null,'پروندهٔ معامله')))}:{}),
       nested: s,
       close: () => !m && i(),
     },
     O.default.createElement(
       "form",
-      { onSubmit: M, className: t === "tasks" && e ? "task-edit" : undefined },
+      { onSubmit: M, onInvalidCapture:listingTabs?revealListingError:undefined, className: listingTabs ? (e?'customer-editor listing-create-editor listing-edit-editor':'customer-editor listing-create-editor') : t === "tasks" && e ? "task-edit" : undefined, ...(dc?{className:'customer-editor deal-create',onInvalidCapture:dcInvalid}:{}) },
+      listingTabs && O.default.createElement('div',{className:'pc-form'},O.default.createElement('nav',{dir:'rtl','aria-label':e?'بخش‌های ویرایش فایل':'بخش‌های ثبت فایل'},[...N.map(group=>group[0]),'توضیحات و پیگیری'].map((name,idx)=>O.default.createElement('button',{key:idx,type:'button','aria-pressed':listingTab===idx,onClick:()=>selectListingTab(idx)},name)))),
+      dc&&dcEl('div',{className:'pc-form'},dcEl('style',null,'.deal-create [data-dc][hidden]{display:none!important}.deal-create .ms-sections{padding:0;margin:1rem 0}.deal-create section[data-dc]{border:0;padding:0;margin:0;background:none;box-shadow:none}.deal-create [data-dc]>h3{display:none}.deal-create [data-dc]>.form-grid{padding:.25rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem}.deal-create .form-grid>*{min-width:0}.deal-create .form-grid :is(select,input:not([type=checkbox]),textarea){box-sizing:border-box;max-width:100%}.deal-create footer{direction:ltr;justify-content:flex-start}.deal-create footer button{direction:rtl}@media(max-width:640px){.deal-create [data-dc]>.form-grid{grid-template-columns:minmax(0,1fr)}}'),dcEl('nav',{dir:'rtl','aria-label':'بخش‌های ثبت پرونده'},['اطلاعات پرونده','توضیحات و پیگیری'].map((label,i)=>dcEl('button',{key:i,type:'button','aria-pressed':dcPage===i,onClick:()=>dcSet(i)},label)))),
       O.default.createElement(
         "div",
         { className: "ms-sections" },
         N.map(([E, S, k], B) =>
           O.default.createElement(
             "section",
-            { key: E, className: "ms-card" },
+            { ...dcPanel(B), key: E, className: "ms-card", ...(listingTabs?{'data-listing-step':B,hidden:listingTab!==B,style:listingTab!==B?{display:'none'}:undefined}:{}) },
             O.default.createElement(
               "h3",
               null,
@@ -383,7 +395,7 @@ function jb({
         ),
         O.default.createElement(
           "section",
-          { className: "ms-card" },
+          { ...dcPanel(N.length), className: "ms-card", ...(listingTabs?{'data-listing-step':N.length,hidden:listingTab!==N.length,style:listingTab!==N.length?{display:'none'}:undefined}:{}) },
           O.default.createElement(
             "h3",
             null,
@@ -487,3 +499,7 @@ function jb({
     ),
   );
 }
+
+/* listing-customer-layout-v2 */
+
+/* listing-edit-layout-v1 */

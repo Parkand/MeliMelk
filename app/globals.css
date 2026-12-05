@@ -809,3 +809,14 @@ dialog.mperson:has(.pc-card-heading) button:not(:where(.mm-shell :is(.mp-head,.m
 :root[data-palette=neon][data-theme=dark]{--mm-public-backdrop:radial-gradient(ellipse 38% 64% at 23% 63%,#135052 0%,transparent 86%),radial-gradient(ellipse 38% 60% at 78% 65%,#49193d 0%,transparent 85%),linear-gradient(#181d29,#181d29)}
 :root[data-palette=neon] .shell .workspace{background:var(--mm-public-backdrop)!important}
 :root[data-palette=neon] .shell .workspace>.content{background:transparent!important}
+
+.mm-team-view{max-width:60rem;margin-inline:auto;padding:clamp(.8rem,2vw,1.5rem)}.mm-team-view>header,.mm-team-view>header div{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.mm-team-view>header{justify-content:space-between}.mm-team-view>label,.mm-account-form label{display:grid;gap:.4rem;margin-block:.75rem}.mm-team-view>ul{list-style:none;padding:0;max-height:57vh;overflow:auto}.mm-team-view>ul>li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.8rem;padding:.65rem .3rem;border-bottom:1px solid var(--p-line,#8994a6)}.mm-team-view li small{display:block;overflow-wrap:anywhere}.mm-account-form{display:grid;gap:.65rem;width:min(100%,30rem);margin:auto}.mm-account-form input{max-width:100%}
+
+/* mmTeamProfile1 */
+
+.da-body.mm-profile-wide{display:grid!important;grid-template-columns:minmax(0,1fr);width:100%!important;max-width:none!important;box-sizing:border-box;gap:1rem;margin:0}.mm-profile-wide .mm-profile-photo{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.mm-profile-photo input{max-width:100%}.mm-private-form{display:grid;gap:1rem;min-width:0}.mm-private-form fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem 1rem;min-width:0;border:1px solid var(--p-line,#bbb);border-radius:.6rem;padding:1rem}.mm-private-form label{display:grid;gap:.3rem;min-width:0}.mm-private-form :is(input,textarea){box-sizing:border-box;width:100%;min-width:0}.mm-private-form button{justify-self:start}
+
+/* mm-team-profile-v2 */
+
+/* listing-customer-layout-v2 */
+.listing-create-editor .ms-sections{padding:0;margin:1rem 0}.listing-create-editor .ms-card[data-listing-step]{padding:0;margin:0;background:none;border:0;box-shadow:none}.listing-create-editor .ms-card[data-listing-step]>h3,.listing-create-editor .hint{display:none}.listing-create-editor .ms-card>.form-grid{padding:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.listing-create-editor .pc-form nav button{min-width:max-content}.listing-create-editor footer{direction:ltr;justify-content:flex-start}.listing-create-editor footer button{direction:rtl}@media(max-width:640px){.listing-create-editor .ms-card>.form-grid{grid-template-columns:1fr}}
